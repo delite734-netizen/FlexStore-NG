@@ -1,402 +1,1247 @@
 
 <!DOCTYPE html>
 <html lang="en">
-  <style>
-.auth-box {
-  max-width: 420px;
-  margin: 25px auto;
-  padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  display: block;
-}
-.auth-box input {
- display block;
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  box-sizing: border-box;
-}
-.auth-box button {
-  padding: 12px;
-  width: 100%;
-  margin-top: 8px;
-  cursor: pointer;
-}
-  </style>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FlexStore NG | Your Tech Store</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f6fa;color:#172033}
-header{background:#101b35;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:25px;font-weight:bold;color:#35d5a0}
-.cart{background:#35d5a0;color:#102033;border:0;padding:10px 15px;border-radius:8px;font-weight:bold}
-.hero{background:linear-gradient(120deg,#101b35,#174d62);color:white;padding:55px 7%;text-align:center}
-.hero h1{font-size:35px;margin-bottom:12px}
-.hero p{margin-bottom:20px}
-.hero a{background:#35d5a0;color:#102033;padding:12px 22px;text-decoration:none;border-radius:7px;font-weight:bold}
-.search{padding:22px 5%;text-align:center}
-.search input{width:100%;max-width:500px;padding:14px;border:1px solid #ddd;border-radius:8px;font-size:16px}
-.categories{text-align:center;padding:10px}
-.categories button{padding:10px 15px;margin:5px;border:0;border-radius:20px;background:#e0e9ed;cursor:pointer}
-.categories button.active{background:#102b46;color:white}
-h2{text-align:center;margin:25px 0}
-.products{padding:10px 5% 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:17px}
-.product{background:white;padding:13px;border-radius:12px;box-shadow:0 3px 12px #0000000d}
-.product img{width:100%;height:140px;object-fit:contain;background:#f5f6fa;border-radius:8px}
-.product h3{font-size:16px;margin:12px 0 7px}
-.price{color:#087d5a;font-weight:bold;margin-bottom:12px}
-.product button{width:100%;padding:11px;background:#102b46;color:white;border:0;border-radius:7px;cursor:pointer}
-.product button:hover{background:#087d5a}
-.cart-area{background:white;padding:25px 6%;margin:20px 5%;border-radius:12px}
-.cart-area p{margin:12px 0}
-.checkout{background:#087d5a;color:white;border:0;padding:13px 20px;border-radius:7px;font-weight:bold;width:100%;cursor:pointer}
-footer{background:#101b35;color:white;text-align:center;padding:25px}
-</style>
-</head>
-<body>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<header>
-<div class="logo">FlexStore NG</div>
-<button class="cart" onclick="document.getElementById('cart').scrollIntoView()">🛒 Cart (<span id="count">0</span>)</button>
-</header>
+  <title>FlexStore NG | Your Tech Store</title>
 
-<section class="hero">
-<h1>Your Favourite Tech Store</h1>
-<p>Smartphones, accessories and gadgets at great prices.</p>
-<a href="#products">Shop Now</a>
-</section>
+  <!-- =========================
+       FLEXSTORE NG - CSS DESIGN
+  ========================== -->
 
-<div class="search">
-<input id="search" type="search" placeholder="Search phones and accessories..." oninput="renderProducts()">
-</div>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<div class="categories">
-<button class="active" onclick="setCategory('All',this)">All</button>
-<button onclick="setCategory('Phones',this)">Phones</button>
-<button onclick="setCategory('Accessories',this)">Accessories</button>
-<button onclick="setCategory('Gadgets',this)">Gadgets</button>
-</div>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      color: #172033;
+    }
 
-<h2 id="shop-section">Explore Our Products</h2>
-<div class="products" id="productList"></div>
+    /* HEADER */
 
-<section class="cart-area" id="cart">
-<h2>🛒 Your Shopping Cart</h2>
-<div id="cartItems">Your cart is empty.</div>
-<p><strong>Total: ₦<span id="total">0</span></strong></p>
-<button class="checkout" onclick="placeOrder()">Order via WhatsApp</button>
-</section>
+    header {
+      background: #101b35;
+      color: white;
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-<section class="cart-area" id="checkout">
-<h2>Customer Checkout</h2>
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #35d5a0;
+    }
 
-<label>Full Name</label>
-<input id="customerName" type="text" placeholder="Enter your full name" required>
+    .cart {
+      background: #35d5a0;
+      color: #102033;
+      border: 0;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-<br><br>
+    /* HERO SECTION */
 
-<label>Phone Number</label>
-<input id="customerPhone" type="tel" placeholder="Enter phone number" required>
+    .hero {
+      background: linear-gradient(120deg, #101b35, #174d62);
+      color: white;
+      padding: 55px 7%;
+      text-align: center;
+    }
 
-<br><br>
+    .hero h1 {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
 
-<label>Delivery Address</label>
-<textarea id="customerAddress" placeholder="Enter delivery address" required></textarea>
+    .hero p {
+      margin-bottom: 20px;
+    }
 
-<br><br>
+    .hero a {
+      display: inline-block;
+      background: #35d5a0;
+      color: #102033;
+      padding: 12px 22px;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: bold;
+    }
 
-<label>Payment Method</label>
-<select id="paymentMethod">
-<option value="Bank Transfer - OPay">Bank Transfer - OPay</option>
-<option value="Cash on Delivery">Cash on Delivery</option>
-</select>
+    /* SEARCH */
 
-<br><br>
+    .search {
+      padding: 22px 5%;
+      text-align: center;
+    }
 
-<button class="checkout" onclick="placeOrder()">Place Order via WhatsApp</button>
-</section>
-<section class="auth-box" id="authBox">
-  <h2>FlexStore NG Account</h2>
+    .search input {
+      width: 100%;
+      max-width: 500px;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
 
-  <h3>Create Account</h3>
-  <input type="text" id="regName" placeholder="Full name">
-  <input type="tel" id="regPhone" placeholder="Phone number">
-  <input type="email" id="regEmail" placeholder="Email address">
-  <input type="password" id="regPassword" placeholder="Password">
-  <button onclick="registerCustomer()">Create Account</button>
+    /* CATEGORIES */
 
-  <hr>
+    .categories {
+      text-align: center;
+      padding: 10px;
+    }
 
-  <h3>Login</h3>
-  <input type="email" id="loginEmail" placeholder="Email address">
-  <input type="password" id="loginPassword" placeholder="Password">
-  <button onclick="loginCustomer()">Login</button>
+    .categories button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: 0;
+      border-radius: 20px;
+      background: #e0e9ed;
+      cursor: pointer;
+    }
 
-  <p id="authMessage"></p>
-  <button onclick="logoutCustomer()">Logout</button>
-</section>
-<footer>
-<h3>FlexStore NG</h3>
-<p>Your trusted destination for phones and gadgets.</p>
-<p>© 2026 FlexStore NG. All rights reserved.</p>
-</footer>
+    .categories button.active {
+      background: #102b46;
+      color: white;
+    }
 
-<script>
+    /* PRODUCTS */
 
-const products=[
-{name:"iPhone 15",price:850000,category:"Phones",image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"},
-{name:"iPhone 15 Pro Max",price:1450000,category:"Phones",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
-{name:"iPhone 16",price:1100000,category:"Phones",image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"},
-{name:"Samsung Galaxy S24",price:780000,category:"Phones",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
-{name:"Samsung Galaxy A55",price:480000,category:"Phones",image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"},
-{name:"Redmi Note 13",price:250000,category:"Phones",image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"},
-{name:"Redmi Note 14",price:320000,category:"Phones",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
-{name:"Tecno Camon 30",price:290000,category:"Phones",image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"},
-{name:"Tecno Spark 20",price:180000,category:"Phones",image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"},
-{name:"Infinix Note 40",price:260000,category:"Phones",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
-{name:"Oppo Reno 11",price:420000,category:"Phones",image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"},
-{name:"Vivo V30",price:390000,category:"Phones",image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"},
-{name:"Oraimo Earbuds",price:35000,category:"Accessories",image:"https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500"},
-{name:"Fast Charger",price:15000,category:"Accessories",image:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"},
-{name:"Power Bank",price:35000,category:"Gadgets",image:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500"},
-{name:"Smart Watch",price:45000,category:"Gadgets",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
-{name:"Bluetooth Speaker",price:40000,category:"Gadgets",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"}
-];
+    h2 {
+      text-align: center;
+      margin: 25px 0;
+    }
 
+    .products {
+      padding: 10px 5% 40px;
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(155px, 1fr)
+      );
+      gap: 17px;
+    }
 
-let cart=[];
-let category="All";
+    .product {
+      background: white;
+      padding: 13px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #0000000d;
+    }
 
-function setCategory(value,button){
-category=value;
-document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-renderProducts();
-}
+    .product img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      background: #f5f6fa;
+      border-radius: 8px;
+    }
 
-function renderProducts(){
-const query=document.getElementById('search').value.toLowerCase();
-const filtered=products.filter(p=>
-(category==="All"||p.category===category)&&p.name.toLowerCase().includes(query)
-);
-document.getElementById('productList').innerHTML=filtered.map((p,i)=>`
-<div class="product">
-<img src="${p.image}" alt="${p.name}">
-<h3>${p.name}</h3>
-<div class="price">₦${p.price.toLocaleString('en-NG')}</div>
-<button onclick="showDetails(${products.indexOf(p)})">View Details</button>
-<br><br>
-<button onclick="addToCart(${products.indexOf(p)})">Add to Cart</button>
-</div>`).join('')||'<p>No products found.</p>';
-}
-function showDetails(index){
-const p=products[index];
+    .product h3 {
+      font-size: 16px;
+      margin: 12px 0 7px;
+    }
 
-alert(
-"PRODUCT: "+p.name+
-"\nCATEGORY: "+p.category+
-"\nPRICE: ₦"+p.price.toLocaleString('en-NG')+
-"\n\nContact us on WhatsApp for specifications, storage and availability."
-);
-  }
-function addToCart(index){
-cart.push(products[index]);
-updateCart();
-}
+    .price {
+      color: #087d5a;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
 
-function updateCart(){
-document.getElementById('count').textContent=cart.length;
-document.getElementById('cartItems').innerHTML=cart.length?
-cart.map((p,i)=>`<p>${p.name} — ₦${p.price.toLocaleString('en-NG')} <button onclick="removeItem(${i})">Remove</button></p>`).join('')
-:'Your cart is empty.';
-const total=cart.reduce((sum,p)=>sum+p.price,0);
-document.getElementById('total').textContent=total.toLocaleString('en-NG');
-}
+    .product button {
+      width: 100%;
+      padding: 11px;
+      background: #102b46;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+    }
 
-function removeItem(index){
-cart.splice(index,1);
-updateCart();
-}
+    .product button:hover {
+      background: #087d5a;
+    }
 
-async function placeOrder(){
+    /* CART AND CHECKOUT */
 
-  const name = document.getElementById("customerName").value.trim();
-  const customerPhone = document.getElementById("customerPhone").value.trim();
-  const address = document.getElementById("customerAddress").value.trim();
-  const payment = document.getElementById("paymentMethod").value;
+    .cart-area {
+      background: white;
+      padding: 25px 6%;
+      margin: 20px 5%;
+      border-radius: 12px;
+    }
 
-  if(!name || !customerPhone || !address){
-    alert("Please complete all checkout details.");
-    return;
-  }
+    .cart-area p {
+      margin: 12px 0;
+    }
 
-  if(cart.length === 0){
-    alert("Your shopping cart is empty!");
-    return;
-  }
+    .checkout {
+      display: block;
+      background: #087d5a;
+      color: white;
+      border: 0;
+      padding: 13px 20px;
+      border-radius: 7px;
+      font-weight: bold;
+      width: 100%;
+      cursor: pointer;
+    }
 
-  const total = cart.reduce((sum,p) => sum + p.price, 0);
+    .checkout:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
 
-  const { data: userData, error: userError } =
-    await supabaseClient.auth.getUser();
+    /* FORM FIELDS */
 
-  if(userError){
-    alert("Could not check customer account. Please try again.");
-    return;
-  }
+    .cart-area input,
+    .cart-area textarea,
+    .cart-area select {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      font-size: 15px;
+      font-family: inherit;
+    }
 
-  const user = userData.user;
+    .cart-area textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
 
-  const { error: orderError } = await supabaseClient
-    .from("orders")
-    .insert({
-      customer_id: user ? user.id : null,
-      customer_name: name,
-      customer_phone: customerPhone,
-      delivery_address: address,
-      payment_method: payment,
-      items: cart,
-      total_amount: total,
-      status: "pending"
-    });
+    .cart-area label {
+      font-weight: bold;
+    }
 
-  if(orderError){
-    alert("Order could not be saved: " + orderError.message);
-    return;
-  }
+    /* AUTHENTICATION */
 
-  const items = cart.map(p =>
-    p.name + " - ₦" + p.price.toLocaleString("en-NG")
-  ).join("\n");
+    .auth-box {
+      max-width: 420px;
+      margin: 25px auto;
+      padding: 20px;
+      background: #101b35;
+      color: white;
+      border: 1px solid #35d5a0;
+      border-radius: 12px;
+      display: block;
+    }
 
-  const message =
-    "NEW FLEXSTORE NG ORDER\n\n" +
-    "Customer: " + name + "\n" +
-    "Phone: " + customerPhone + "\n" +
-    "Address: " + address + "\n" +
-    "Payment: " + payment + "\n\n" +
-    "ORDER DETAILS:\n" + items +
-    "\n\nTOTAL: ₦" + total.toLocaleString("en-NG") +
-    "\n\nPlease confirm my order.";
+    .auth-box h2 {
+      color: #35d5a0;
+      margin: 10px 0 20px;
+    }
 
-  const url = "https://wa.me/2348144488418?text=" +
-    encodeURIComponent(message);
+    .auth-box h3 {
+      margin: 15px 0 10px;
+    }
 
-  window.open(url, "_blank");
+    .auth-box input {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+    }
 
-  alert("Your order has been saved successfully!");
-                                          }
+    .auth-box button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      background: #35d5a0;
+      color: #101b35;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-function checkout(){
-if(!cart.length){
-alert("Your cart is empty!");
-return;
-}
-const phone="2348144488418";
-const items=cart.map(p=>p.name+" - ₦"+p.price.toLocaleString('en-NG')).join("\n");
-const total=cart.reduce((sum,p)=>sum+p.price,0);
-const message="Hello FlexStore NG! I want to order:\n"+items+"\nTotal: ₦"+total.toLocaleString('en-NG');
-window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
-}
+    .auth-box button:hover {
+      opacity: 0.9;
+    }
 
-renderProducts();
-</script>
+    .auth-box hr {
+      margin: 20px 0;
+      border: 1px solid #35445c;
+    }
 
+    #authMessage {
+      margin-top: 15px;
+      color: #35d5a0;
+      overflow-wrap: anywhere;
+    }
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://xueejrrealsrsbgdgham.supabase.co";
-const SUPABASE_KEY = "sb_publishable_KUWUpe5b8FNxXgMhn67pNw_hBqzrCVY";
+    /* FOOTER */
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);// CUSTOMER REGISTRATION
-async function registerCustomer() {
-  const name = document.getElementById("regName").value.trim();
-  const phone = document.getElementById("regPhone").value.trim();
-  const email = document.getElementById("regEmail").value.trim();
-  const password = document.getElementById("regPassword").value;
+    footer {
+      background: #101b35;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
 
-  const message = document.getElementById("authMessage");
+    footer p {
+      margin-top: 8px;
+    }
 
-  if (!name || !phone || !email || !password) {
-    message.textContent = "Please fill in all fields.";
-    return;
-  }
+    /* MOBILE RESPONSIVENESS */
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email: email,
-    password: password,
-    options: {
-      data: {
-        full_name: name,
-        phone: phone
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 27px;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .product {
+        padding: 9px;
+      }
+
+      .product img {
+        height: 115px;
+      }
+
+      .cart-area {
+        margin: 15px 3%;
+        padding: 18px;
       }
     }
-  });
+  </style>
+</head>
 
-  if (error) {
-    message.textContent = error.message;
-    return;
-  }
+<body>
+<!-- FLEXSTORE ADMIN DASHBOARD -->
 
-  message.textContent = data.session
-    ? "Account created successfully!"
-    : "Account created! Check your email to confirm it.";
-}
+<section id="adminDashboard" style="
+  display:none;
+  background:#101b35;
+  color:white;
+  padding:25px 5%;
+  margin:20px 3%;
+  border-radius:12px;
+">
 
-// CUSTOMER LOGIN
-  async function loginCustomer() {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const message = document.getElementById("authMessage");
+  <h2 style="color:#35d5a0;">FlexStore NG Admin</h2>
 
-  message.textContent = "Logging in...";
+  <p>Welcome, Administrator.</p>
 
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+  <div style="margin:20px 0;">
+    <h3>Total Orders: <span id="adminOrderCount">0</span></h3>
+  </div>
 
-  if (error) {
-    message.textContent = error.message;
-    return;
-  }
+  <button onclick="loadAdminOrders()" style="
+    padding:12px;
+    background:#35d5a0;
+    border:0;
+    border-radius:7px;
+    font-weight:bold;
+  ">
+    Refresh Orders
+  </button>
 
-  const { data: { user } } =
+  <div id="adminOrders" style="margin-top:20px;">
+    Loading orders...
+  </div>
+
+</section>
+  <!-- HEADER -->
+
+  <header>
+    <div class="logo">FlexStore NG</div>
+
+    <button class="cart"
+      onclick="document.getElementById('cart').scrollIntoView()">
+      🛒 Cart (<span id="count">0</span>)
+    </button>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <h1>Your Favourite Tech Store</h1>
+
+    <p>
+      Smartphones, accessories and gadgets at great prices.
+    </p>
+
+    <a href="#products">Shop Now</a>
+  </section>
+
+  <!-- SEARCH -->
+
+  <div class="search">
+    <input
+      id="search"
+      type="search"
+      placeholder="Search phones and accessories..."
+      oninput="renderProducts()"
+    >
+  </div>
+
+  <!-- CATEGORIES -->
+
+  <div class="categories">
+    <button class="active"
+      onclick="setCategory('All',this)">All</button>
+
+    <button
+      onclick="setCategory('Phones',this)">Phones</button>
+
+    <button
+      onclick="setCategory('Accessories',this)">Accessories</button>
+
+    <button
+      onclick="setCategory('Gadgets',this)">Gadgets</button>
+  </div>
+
+  <!-- PRODUCTS -->
+
+  <h2 id="products">Explore Our Products</h2>
+
+  <div class="products" id="productList"></div>
+
+  <!-- SHOPPING CART -->
+
+  <section class="cart-area" id="cart">
+
+    <h2>🛒 Your Shopping Cart</h2>
+
+    <div id="cartItems">
+      Your cart is empty.
+    </div>
+
+    <p>
+      <strong>
+        Total: ₦<span id="total">0</span>
+      </strong>
+    </p>
+
+    <button class="checkout"
+      onclick="document.getElementById('checkout').scrollIntoView()">
+      Continue to Checkout
+    </button>
+
+  </section>
+
+  <!-- CUSTOMER CHECKOUT -->
+
+  <section class="cart-area" id="checkout">
+
+    <h2>Customer Checkout</h2>
+
+    <label>Full Name</label>
+
+    <input
+      id="customerName"
+      type="text"
+      placeholder="Enter your full name"
+      required
+    >
+
+    <label>Phone Number</label>
+
+    <input
+      id="customerPhone"
+      type="tel"
+      placeholder="Enter phone number"
+      required
+    >
+
+    <label>Delivery Address</label>
+
+    <textarea
+      id="customerAddress"
+      placeholder="Enter delivery address"
+      required
+    ></textarea>
+
+    <label>Payment Method</label>
+
+    <select id="paymentMethod">
+      <option value="Bank Transfer - OPay">
+        Bank Transfer - OPay
+      </option>
+
+      <option value="Cash on Delivery">
+        Cash on Delivery
+      </option>
+    </select>
+
+    <button
+      class="checkout"
+      id="placeOrderButton"
+      onclick="placeOrder()"
+    >
+      Place Order via WhatsApp
+    </button>
+
+  </section>
+
+  <!-- CUSTOMER ACCOUNT -->
+
+  <section class="auth-box" id="authBox">
+
+    <h2>FlexStore NG Account</h2>
+
+    <h3>Create Account</h3>
+
+    <input
+      type="text"
+      id="regName"
+      placeholder="Full name"
+    >
+
+    <input
+      type="tel"
+      id="regPhone"
+      placeholder="Phone number"
+    >
+
+    <input
+      type="email"
+      id="regEmail"
+      placeholder="Email address"
+    >
+
+    <input
+      type="password"
+      id="regPassword"
+      placeholder="Password"
+    >
+
+    <button onclick="registerCustomer()">
+      Create Account
+    </button>
+
+    <hr>
+
+    <h3>Login</h3>
+
+    <input
+      type="email"
+      id="loginEmail"
+      placeholder="Email address"
+    >
+
+    <input
+      type="password"
+      id="loginPassword"
+      placeholder="Password"
+    >
+
+    <button onclick="loginCustomer()">
+      Login
+    </button>
+
+    <p id="authMessage"></p>
+
+    <button onclick="logoutCustomer()">
+      Logout
+    </button>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <h3>FlexStore NG</h3>
+
+    <p>Your trusted destination for phones and gadgets.</p>
+
+    <p>© 2026 FlexStore NG. All rights reserved.</p>
+  </footer>
+
+  <!-- SUPABASE LIBRARY -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- =========================
+       FLEXSTORE NG - JAVASCRIPT
+  ========================== -->
+
+  <script>
+
+    // SUPABASE CONFIGURATION
+
+    const SUPABASE_URL =
+      "https://xueejrrealsrsbgdgham.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_KUWUpe5b8FNxXgMhn67pNw_hBqzrCVY";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    // PRODUCT DATABASE
+
+    const products = [
+
+      {
+        name: "iPhone 15",
+        price: 850000,
+        category: "Phones",
+        image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"
+      },
+
+      {
+        name: "iPhone 15 Pro Max",
+        price: 1450000,
+        category: "Phones",
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+      },
+
+      {
+        name: "iPhone 16",
+        price: 1100000,
+        category: "Phones",
+        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"
+      },
+
+      {
+        name: "Samsung Galaxy S24",
+        price: 780000,
+        category: "Phones",
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+      },
+
+      {
+        name: "Samsung Galaxy A55",
+        price: 480000,
+        category: "Phones",
+        image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"
+      },
+
+      {
+        name: "Redmi Note 13",
+        price: 250000,
+        category: "Phones",
+        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"
+      },
+
+      {
+        name: "Redmi Note 14",
+        price: 320000,
+        category: "Phones",
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+      },
+
+      {
+        name: "Tecno Camon 30",
+        price: 290000,
+        category: "Phones",
+        image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"
+      },
+
+      {
+        name: "Tecno Spark 20",
+        price: 180000,
+        category: "Phones",
+        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"
+      },
+
+      {
+        name: "Infinix Note 40",
+        price: 260000,
+        category: "Phones",
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+      },
+
+      {
+        name: "Oppo Reno 11",
+        price: 420000,
+        category: "Phones",
+        image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"
+      },
+
+      {
+        name: "Vivo V30",
+        price: 390000,
+        category: "Phones",
+        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"
+      },
+
+      {
+        name: "Oraimo Earbuds",
+        price: 35000,
+        category: "Accessories",
+        image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500"
+      },
+
+      {
+        name: "Fast Charger",
+        price: 15000,
+        category: "Accessories",
+        image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"
+      },
+
+      {
+        name: "Power Bank",
+        price: 35000,
+        category: "Gadgets",
+        image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500"
+      },
+
+      {
+        name: "Smart Watch",
+        price: 45000,
+        category: "Gadgets",
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+      },
+
+      {
+        name: "Bluetooth Speaker",
+        price: 40000,
+        category: "Gadgets",
+        image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"
+      }
+
+    ];
+
+    // GLOBAL VARIABLES
+
+    let cart = [];
+    let category = "All";
+    let isSubmittingOrder = false;
+
+    // CURRENCY FORMATTER
+
+    function formatPrice(amount) {
+      return amount.toLocaleString("en-NG");
+    }
+
+    // PRODUCT CATEGORY
+
+    function setCategory(value, button) {
+
+      category = value;
+
+      document.querySelectorAll(".categories button")
+        .forEach(b => b.classList.remove("active"));
+
+      button.classList.add("active");
+
+      renderProducts();
+    }
+
+    // DISPLAY PRODUCTS
+
+    function renderProducts() {
+
+      const query = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+      const filtered = products.filter(p =>
+        (category === "All" || p.category === category) &&
+        p.name.toLowerCase().includes(query)
+      );
+
+      document.getElementById("productList").innerHTML =
+        filtered.map(p => `
+
+          <div class="product">
+
+            <img src="${p.image}" alt="${p.name}">
+
+            <h3>${p.name}</h3>
+
+            <div class="price">
+              ₦${formatPrice(p.price)}
+            </div>
+
+            <button onclick="showDetails(${products.indexOf(p)})">
+              View Details
+            </button>
+
+            <br><br>
+
+            <button onclick="addToCart(${products.indexOf(p)})">
+              Add to Cart
+            </button>
+
+          </div>
+
+        `).join("") || "<p>No products found.</p>";
+
+    }
+
+    // PRODUCT DETAILS
+
+    function showDetails(index) {
+
+      const p = products[index];
+
+      alert(
+        "PRODUCT: " + p.name +
+        "\nCATEGORY: " + p.category +
+        "\nPRICE: ₦" + formatPrice(p.price) +
+        "\n\nContact us on WhatsApp for specifications, storage and availability."
+      );
+
+    }
+
+    // ADD TO CART
+
+    function addToCart(index) {
+
+      cart.push(products[index]);
+
+      updateCart();
+
+    }
+
+    // UPDATE CART
+
+    function updateCart() {
+
+      document.getElementById("count").textContent =
+        cart.length;
+
+      document.getElementById("cartItems").innerHTML =
+        cart.length
+          ? cart.map((p, i) => `
+
+              <p>
+                ${p.name} — ₦${formatPrice(p.price)}
+
+                <button onclick="removeItem(${i})">
+                  Remove
+                </button>
+              </p>
+
+            `).join("")
+          : "Your cart is empty.";
+
+      const total = cart.reduce(
+        (sum, p) => sum + p.price,
+        0
+      );
+
+      document.getElementById("total").textContent =
+        formatPrice(total);
+
+    }
+
+    // REMOVE CART ITEM
+
+    function removeItem(index) {
+
+      cart.splice(index, 1);
+
+      updateCart();
+
+    }
+
+    // CUSTOMER CHECKOUT AND ORDER
+
+    async function placeOrder() {
+
+      if (isSubmittingOrder) {
+        return;
+      }
+
+      const name = document
+        .getElementById("customerName")
+        .value.trim();
+
+      const customerPhone = document
+        .getElementById("customerPhone")
+        .value.trim();
+
+      const address = document
+        .getElementById("customerAddress")
+        .value.trim();
+
+      const payment = document
+        .getElementById("paymentMethod")
+        .value;
+
+      const button = document.getElementById("placeOrderButton");
+
+      if (!name || !customerPhone || !address) {
+        alert("Please complete all checkout details.");
+        return;
+      }
+
+      if (!/^[0-9+\s()-]{7,20}$/.test(customerPhone)) {
+        alert("Please enter a valid phone number.");
+        return;
+      }
+
+      if (cart.length === 0) {
+        alert("Your shopping cart is empty!");
+        return;
+      }
+
+      const total = cart.reduce(
+        (sum, p) => sum + p.price,
+        0
+      );
+
+      isSubmittingOrder = true;
+      button.disabled = true;
+      button.textContent = "Processing Order...";
+
+      try {
+
+        const {
+          data: userData,
+          error: userError
+        } = await supabaseClient.auth.getUser();
+
+        if (userError) {
+          throw new Error(
+            "Could not check customer account. Please try again."
+          );
+        }
+
+        const user = userData.user;
+
+        const {
+          error: orderError
+        } = await supabaseClient
+          .from("orders")
+          .insert({
+
+            customer_id: user ? user.id : null,
+            customer_name: name,
+            customer_phone: customerPhone,
+            delivery_address: address,
+            payment_method: payment,
+            items: cart,
+            total_amount: total,
+            status: "Pending"
+
+          });
+
+        if (orderError) {
+          throw orderError;
+        }
+
+        const items = cart.map(p =>
+          p.name + " - ₦" + formatPrice(p.price)
+        ).join("\n");
+
+        const message =
+          "NEW FLEXSTORE NG ORDER\n\n" +
+          "Customer: " + name + "\n" +
+          "Phone: " + customerPhone + "\n" +
+          "Address: " + address + "\n" +
+          "Payment: " + payment + "\n\n" +
+          "ORDER DETAILS:\n" + items +
+          "\n\nTOTAL: ₦" + formatPrice(total) +
+          "\n\nPlease confirm my order.";
+
+        const url =
+          "https://wa.me/2348144488418?text=" +
+          encodeURIComponent(message);
+
+        alert("Your order has been saved successfully!");
+
+        window.open(url, "_blank");
+
+        cart = [];
+        updateCart();
+
+        document.getElementById("customerName").value = "";
+        document.getElementById("customerPhone").value = "";
+        document.getElementById("customerAddress").value = "";
+
+      } catch (error) {
+
+        alert(
+          "Order could not be completed: " +
+          (error.message || "Please try again.")
+        );
+
+      } finally {
+
+        isSubmittingOrder = false;
+        button.disabled = false;
+        button.textContent = "Place Order via WhatsApp";
+
+      }
+
+    }
+
+    // CUSTOMER REGISTRATION
+// CHECK FLEXSTORE ADMIN ACCESS
+async function checkAdminAccess() {
+  const adminPanel = document.getElementById("adminDashboard");
+
+  adminPanel.style.display = "none";
+
+  const { data: { user }, error } =
     await supabaseClient.auth.getUser();
+
+  if (error || !user) return;
 
   const { data: profile, error: profileError } =
     await supabaseClient
       .from("profiles")
-      .select("full_name")
+      .select("role")
       .eq("id", user.id)
       .maybeSingle();
 
   if (profileError) {
-    message.textContent = "Login successful, but profile could not load.";
+    console.error("Admin check failed:", profileError.message);
     return;
   }
 
-  message.textContent = profile
-    ? "Welcome back, " + profile.full_name + "! 🎉"
-    : "Login successful! Welcome to FlexStore NG.";
-    }
-  
+  if (profile && profile.role === "admin") {
+    adminPanel.style.display = "block";
+    loadAdminOrders();
+  }
+    }// LOAD ADMIN ORDERS
+async function loadAdminOrders() {
+  const ordersBox = document.getElementById("adminOrders");
+  const countBox = document.getElementById("adminOrderCount");
 
-// CUSTOMER LOGOUT
-async function logoutCustomer() {
-  const { error } = await supabaseClient.auth.signOut();
+  ordersBox.textContent = "Loading orders...";
 
-  document.getElementById("authMessage").textContent =
-    error ? error.message : "You have logged out.";
+  const { data: { user } } =
+    await supabaseClient.auth.getUser();
+
+  if (!user) {
+    ordersBox.textContent = "Please log in.";
+    return;
+  }
+
+  const { data: profile } = await supabaseClient
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (!profile || profile.role !== "admin") {
+    ordersBox.textContent = "Admin access denied.";
+    return;
+  }
+
+  const { data: orders, error } = await supabaseClient
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    ordersBox.textContent = "Could not load orders: " + error.message;
+    return;
+  }
+
+  countBox.textContent = orders.length;
+
+  if (orders.length === 0) {
+    ordersBox.textContent = "No orders yet.";
+    return;
+  }
+
+  ordersBox.innerHTML = orders.map(order => `
+    <div style="background:#182747;padding:15px;margin:12px 0;border-radius:8px;">
+      <h3>${escapeAdminText(order.customer_name)}</h3>
+      <p>Phone: ${escapeAdminText(order.customer_phone)}</p>
+      <p>Address: ${escapeAdminText(order.delivery_address)}</p>
+      <p>Payment: ${escapeAdminText(order.payment_method)}</p>
+      <p>Total: ₦${Number(order.total_amount).toLocaleString("en-NG")}</p>
+      <p>Status: ${escapeAdminText(order.status)}</p>
+      <p>Date: ${escapeAdminText(order.created_at)}</p>
+      <p>Items: ${escapeAdminText(JSON.stringify(order.items))}</p>
+    </div>
+  `).join("");
 }
-</script>
+
+// SAFELY DISPLAY CUSTOMER INFORMATION
+function escapeAdminText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+  }
+    async function registerCustomer() {
+
+      const name = document
+        .getElementById("regName")
+        .value.trim();
+
+      const phone = document
+        .getElementById("regPhone")
+        .value.trim();
+
+      const email = document
+        .getElementById("regEmail")
+        .value.trim();
+
+      const password = document
+        .getElementById("regPassword")
+        .value;
+
+      const message = document.getElementById("authMessage");
+
+      if (!name || !phone || !email || !password) {
+
+        message.textContent =
+          "Please fill in all fields.";
+
+        return;
+      }
+
+      if (password.length < 6) {
+
+        message.textContent =
+          "Password must contain at least 6 characters.";
+
+        return;
+      }
+
+      message.textContent = "Creating account...";
+
+      const { data, error } =
+        await supabaseClient.auth.signUp({
+
+          email: email,
+          password: password,
+
+          options: {
+            data: {
+              full_name: name,
+              phone: phone
+            }
+          }
+
+        });
+
+      if (error) {
+
+        message.textContent = error.message;
+
+        return;
+      }
+
+      message.textContent = data.session
+        ? "Account created successfully!"
+        : "Account created! Check your email to confirm it.";
+
+    }
+
+    // CUSTOMER LOGIN
+
+    async function loginCustomer() {
+
+      const email = document
+        .getElementById("loginEmail")
+        .value.trim();
+
+      const password = document
+        .getElementById("loginPassword")
+        .value;
+
+      const message = document.getElementById("authMessage");
+
+      if (!email || !password) {
+
+        message.textContent =
+          "Enter your email and password.";
+
+        return;
+      }
+
+      message.textContent = "Logging in...";
+
+      try {
+
+        const { error } =
+          await supabaseClient.auth.signInWithPassword({
+
+            email,
+            password
+
+          });
+
+        if (error) {
+          throw error;
+        }
+
+        const {
+          data: { user }
+        } = await supabaseClient.auth.getUser();
+
+        const {
+          data: profile,
+          error: profileError
+        } = await supabaseClient
+          .from("profiles")
+          .select("full_name")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (profileError) {
+
+          message.textContent =
+            "Login successful, but profile could not load.";
+
+          return;
+        }
+
+        message.textContent = profile
+          ? "Welcome back, " + profile.full_name + "! 🎉"
+          : "Login successful! Welcome to FlexStore NG.";
+        await checkAdminAccess();
+      } catch (error) {
+
+        message.textContent = error.message;
+
+      }
+
+    }
+
+    // CUSTOMER LOGOUT
+
+    async function logoutCustomer() {
+
+      const message = document.getElementById("authMessage");
+
+      const { error } =
+        await supabaseClient.auth.signOut();
+
+      message.textContent = error
+        ? error.message
+        : "You have logged out.";
+
+    }
+
+    // INITIALIZE WEBSITE
+
+    renderProducts();
+checkAdminAccess();
+    updateCart();
+
+  </script>
 
 </body>
 </html>
