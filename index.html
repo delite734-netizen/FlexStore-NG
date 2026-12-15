@@ -1067,10 +1067,71 @@ async function loadAdminOrders() {
       <p>Payment: ${escapeAdminText(order.payment_method)}</p>
       <p>Total: ₦${Number(order.total_amount).toLocaleString("en-NG")}</p>
       <p>Status: ${escapeAdminText(order.status)}</p>
+
+<select
+  onchange="updateOrderStatus('${order.id}', this.value)"
+  style="padding:10px;border-radius:6px;margin-top:8px;"
+>
+  <option value="Pending" ${order.status === "Pending" ? "selected" : ""}>Pending</option>
+  <option value="Processing" ${order.status === "Processing" ? "selected" : ""}>Processing</option>
+  <option value="Shipped" ${order.status === "Shipped" ? "selected" : ""}>Shipped</option>
+  <option value="Delivered" ${order.status === "Delivered" ? "selected" : ""}>Delivered</option>
+</select>
       <p>Date: ${escapeAdminText(order.created_at)}</p>
       <p>Items: ${escapeAdminText(JSON.stringify(order.items))}</p>
     </div>
   `).join("");
+}
+
+// UPDATE ORDER STATUS IN SUPABASE
+
+async function updateOrderStatus(orderId, newStatus) {
+
+  const allowedStatuses = [
+    "Pending",
+    "Processing",
+    "Shipped",
+    "Delivered"
+  ];
+
+  if (!allowedStatuses.includes(newStatus)) {
+    alert("Invalid order status.");
+    return;
+  }
+
+  const { data: { user } } =
+    await supabaseClient.auth.getUser();
+
+  if (!user) {
+    alert("Please log in as administrator.");
+    return;
+  }
+
+  const { data: profile } = await supabaseClient
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (!profile || profile.role !== "admin") {
+    alert("Admin access denied.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("orders")
+    .update({ status: newStatus })
+    .eq("id", orderId);
+
+  if (error) {
+    alert("Status update failed: " + error.message);
+    loadAdminOrders();
+    return;
+  }
+
+  alert("Order status updated successfully!");
+
+  loadAdminOrders();
 }
 
 // SAFELY DISPLAY CUSTOMER INFORMATION
