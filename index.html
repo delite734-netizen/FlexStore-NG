@@ -1,1538 +1,407 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>FlexStore NG | Your Tech Store</title>
-
-  <!-- =========================
-       FLEXSTORE NG - CSS DESIGN
-  ========================== -->
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f6fa;
-      color: #172033;
-    }
-
-    /* HEADER */
-
-    header {
-      background: #101b35;
-      color: white;
-      padding: 18px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: bold;
-      color: #35d5a0;
-    }
-
-    .cart {
-      background: #35d5a0;
-      color: #102033;
-      border: 0;
-      padding: 10px 15px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    /* HERO SECTION */
-
-    .hero {
-      background: linear-gradient(120deg, #101b35, #174d62);
-      color: white;
-      padding: 55px 7%;
-      text-align: center;
-    }
-
-    .hero h1 {
-      font-size: 35px;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      margin-bottom: 20px;
-    }
-
-    .hero a {
-      display: inline-block;
-      background: #35d5a0;
-      color: #102033;
-      padding: 12px 22px;
-      text-decoration: none;
-      border-radius: 7px;
-      font-weight: bold;
-    }
-
-    /* SEARCH */
-
-    .search {
-      padding: 22px 5%;
-      text-align: center;
-    }
-
-    .search input {
-      width: 100%;
-      max-width: 500px;
-      padding: 14px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-
-    /* CATEGORIES */
-
-    .categories {
-      text-align: center;
-      padding: 10px;
-    }
-
-    .categories button {
-      padding: 10px 15px;
-      margin: 5px;
-      border: 0;
-      border-radius: 20px;
-      background: #e0e9ed;
-      cursor: pointer;
-    }
-
-    .categories button.active {
-      background: #102b46;
-      color: white;
-    }
-
-    /* PRODUCTS */
-
-    h2 {
-      text-align: center;
-      margin: 25px 0;
-    }
-
-    .products {
-      padding: 10px 5% 40px;
-      display: grid;
-      grid-template-columns: repeat(
-        auto-fit,
-        minmax(155px, 1fr)
-      );
-      gap: 17px;
-    }
-
-    .product {
-      background: white;
-      padding: 13px;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px #0000000d;
-    }
-
-    .product img {
-      width: 100%;
-      height: 140px;
-      object-fit: contain;
-      background: #f5f6fa;
-      border-radius: 8px;
-    }
-
-    .product h3 {
-      font-size: 16px;
-      margin: 12px 0 7px;
-    }
-
-    .price {
-      color: #087d5a;
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-
-    .product button {
-      width: 100%;
-      padding: 11px;
-      background: #102b46;
-      color: white;
-      border: 0;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-
-    .product button:hover {
-      background: #087d5a;
-    }
-
-    /* CART AND CHECKOUT */
-
-    .cart-area {
-      background: white;
-      padding: 25px 6%;
-      margin: 20px 5%;
-      border-radius: 12px;
-    }
-
-    .cart-area p {
-      margin: 12px 0;
-    }
-
-    .checkout {
-      display: block;
-      background: #087d5a;
-      color: white;
-      border: 0;
-      padding: 13px 20px;
-      border-radius: 7px;
-      font-weight: bold;
-      width: 100%;
-      cursor: pointer;
-    }
-
-    .checkout:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    /* FORM FIELDS */
-
-    .cart-area input,
-    .cart-area textarea,
-    .cart-area select {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      border: 1px solid #ddd;
-      border-radius: 7px;
-      font-size: 15px;
-      font-family: inherit;
-    }
-
-    .cart-area textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
-
-    .cart-area label {
-      font-weight: bold;
-    }
-
-    /* AUTHENTICATION */
-
-    .auth-box {
-      max-width: 420px;
-      margin: 25px auto;
-      padding: 20px;
-      background: #101b35;
-      color: white;
-      border: 1px solid #35d5a0;
-      border-radius: 12px;
-      display: block;
-    }
-
-    .auth-box h2 {
-      color: #35d5a0;
-      margin: 10px 0 20px;
-    }
-
-    .auth-box h3 {
-      margin: 15px 0 10px;
-    }
-
-    .auth-box input {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      box-sizing: border-box;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      outline: none;
-    }
-
-    .auth-box button {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      margin-top: 8px;
-      background: #35d5a0;
-      color: #101b35;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .auth-box button:hover {
-      opacity: 0.9;
-    }
-
-    .auth-box hr {
-      margin: 20px 0;
-      border: 1px solid #35445c;
-    }
-
-    #authMessage {
-      margin-top: 15px;
-      color: #35d5a0;
-      overflow-wrap: anywhere;
-    }
-
-    /* FOOTER */
-
-    footer {
-      background: #101b35;
-      color: white;
-      text-align: center;
-      padding: 25px;
-    }
-
-    footer p {
-      margin-top: 8px;
-    }
-
-    /* MOBILE RESPONSIVENESS */
-
-    @media (max-width: 480px) {
-      .hero h1 {
-        font-size: 27px;
-      }
-
-      .products {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .product {
-        padding: 9px;
-      }
-
-      .product img {
-        height: 115px;
-      }
-
-      .cart-area {
-        margin: 15px 3%;
-        padding: 18px;
-      }
-    } /* =====================================
-FLEXSTORE NG - PREMIUM DARK DESIGN
-===================================== */
-
-/* 1. MAIN WEBSITE */
-body {
-background: #080a12 !important;
-color: #ffffff !important;
-font-family: Arial, sans-serif !important;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a12">
+<title>FlexStore NG | Your Tech Store</title>
+<style>
+:root{
+  --bg:#080a12;--panel:#11131f;--panel2:#171a29;--muted:#9297aa;
+  --line:#282b40;--purple:#a12cff;--blue:#168cff;--green:#35d5a0;--white:#fff;
 }
-
-header, nav {
-background: #10121f !important;
-color: #ffffff !important;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--white);padding-bottom:160px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app-header{padding:22px 18px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.eyebrow{font-size:14px;color:#a7a9b8;margin-bottom:8px}
+.app-header h1{font-size:25px;letter-spacing:-.5px}
+.header-actions{display:flex;gap:10px;align-items:center}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid #292d42;background:#171a29;color:white;font-size:20px;display:grid;place-items:center;position:relative;box-shadow:0 4px 18px #0005}
+.count-dot{position:absolute;right:-2px;top:-4px;background:linear-gradient(135deg,var(--blue),var(--purple));border-radius:50%;min-width:19px;height:19px;padding:2px 5px;font-size:11px;font-weight:bold}
+.profile-dot{background:linear-gradient(135deg,#30354c,#171a29);font-size:18px}
+.search-row{display:flex;gap:10px;padding:10px 18px 14px}
+.search-wrap{height:50px;display:flex;align-items:center;gap:10px;flex:1;background:#1b1e2c;border:1px solid #282b3d;border-radius:15px;padding:0 15px;color:#aeb2c2}
+.search-wrap input{width:100%;background:transparent;border:0;outline:0;color:white;font-size:15px}
+.search-wrap input::placeholder{color:#85899a}
+.filter-btn{width:52px;border-radius:15px;border:1px solid #292d42;background:#171a29;color:white;font-size:20px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:2px 18px 17px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.categories button{white-space:nowrap;border:0;border-radius:25px;padding:11px 18px;background:#1b1e2c;color:#aeb2c2}
+.categories button.active{background:linear-gradient(110deg,var(--blue),var(--purple));color:white;box-shadow:0 0 18px #823cff55}
+.sale-banner{margin:0 17px 26px;min-height:160px;border:1px solid #292d42;border-radius:22px;overflow:hidden;position:relative;background:radial-gradient(circle at 78% 55%,#552a8b 0,#24213d 25%,#171a29 57%,#11131f 100%);display:flex;align-items:center;padding:25px}
+.sale-copy{position:relative;z-index:1;max-width:62%}
+.sale-copy h2{font-size:25px;margin-bottom:8px;text-align:left}
+.sale-copy p{font-size:14px;color:#b8bbca;margin-bottom:18px}
+.sale-copy strong{color:white}
+.shop-now{border:0;border-radius:25px;padding:12px 19px;color:white;background:linear-gradient(110deg,var(--blue),var(--purple));box-shadow:0 0 18px #7c36ff66}
+.sale-art{position:absolute;right:0;top:0;width:53%;height:100%;object-fit:cover;opacity:.78;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.section-heading{display:flex;align-items:center;justify-content:space-between;padding:0 18px;margin:0 0 14px}
+.section-heading h2{font-size:19px;text-align:left;margin:0}
+.text-action{border:0;background:transparent;color:#9a9eb0;padding:6px}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 12px 22px}
+.product{min-width:0;position:relative;padding:9px 8px 11px;border-radius:19px;background:linear-gradient(150deg,#191c2b,#10121d);border:1px solid #292d40;box-shadow:0 8px 24px #0004;overflow:hidden}
+.product img{width:100%;height:105px;object-fit:contain;border-radius:13px;background:radial-gradient(circle,#272a3b,#11131f);display:block}
+.product h3{font-size:12px;line-height:1.25;margin:10px 2px 5px;min-height:30px;color:white}
+.product .category-label{font-size:10px;color:#9297aa;margin:0 2px 8px;min-height:12px}
+.price{font-size:13px;font-weight:bold;color:white;margin:0 2px 9px;white-space:nowrap}
+.product-actions{display:flex;gap:5px;align-items:center}
+.add-btn{flex:1;min-width:0;border:0;border-radius:20px;padding:8px 5px;color:white;background:linear-gradient(110deg,#20283e,#49305e);font-size:11px;white-space:nowrap}
+.wish-btn{position:absolute;right:14px;top:14px;width:29px;height:29px;border-radius:50%;border:0;background:#25283acc;color:white;font-size:16px;z-index:2}
+.wish-btn.active{color:#ff70b5;background:#39233b}
+.view-btn{border:0;background:transparent;color:#aeb2c2;font-size:11px;padding:5px}
+.empty-state{grid-column:1/-1;color:#9da2b4;text-align:center;padding:30px 10px}
+.page-panel{display:none;margin:8px 15px 25px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.page-panel.active{display:block}
+.page-panel h2{font-size:20px;text-align:left;margin:0 0 16px}
+.cart-line,.order-card{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.remove-btn{border:0;background:transparent;color:#ff8da8}
+.total-line{display:flex;justify-content:space-between;padding:16px 0;font-weight:bold}
+.total-line strong{color:var(--green)}
+.primary-btn{width:100%;padding:14px;border:0;border-radius:25px;color:white;background:linear-gradient(110deg,var(--blue),var(--purple));box-shadow:0 0 15px #7d3cff55;font-weight:bold}
+.form-field{display:block;margin:12px 0 6px;color:#e7e8ef;font-size:13px}
+.page-panel input,.page-panel textarea,.page-panel select,.auth-box input{width:100%;padding:13px;border:1px solid #34394e;border-radius:12px;background:#202334;color:white;outline:none}
+.page-panel textarea{min-height:85px;resize:vertical}
+.auth-box{max-width:460px;margin:15px auto;padding:18px;background:linear-gradient(145deg,#171a2b,#090b14);border:1px solid #34305c;border-radius:18px;box-shadow:0 0 18px #7d3cff22}
+.auth-box h2,.auth-box h3{color:var(--green);margin:10px 0 15px}
+.auth-box h2{font-size:20px}
+.auth-box h3{font-size:15px}
+.auth-box input{margin:7px 0}
+.auth-box button{width:100%;padding:12px;margin:7px 0;border:0;border-radius:24px;color:white;background:linear-gradient(110deg,var(--blue),var(--purple));font-weight:bold}
+.auth-box hr{border:0;border-top:1px solid #34394e;margin:18px 0}
+#authMessage{color:var(--green);font-size:13px;margin-top:10px;overflow-wrap:anywhere}
+.admin-panel{display:none;margin:18px 14px;padding:18px;background:#101b35;border-radius:18px}
+.admin-panel h2{margin:0 0 14px;text-align:left;color:var(--green)}
+.admin-order{background:#182747;padding:14px;margin:12px 0;border-radius:10px;font-size:13px;overflow-wrap:anywhere}
+.admin-order p{margin:6px 0}
+.admin-order select{margin-top:8px;padding:9px;border-radius:8px;background:#202334;color:white}
+.bottom-cart{position:fixed;z-index:20;left:12px;right:12px;bottom:78px;background:linear-gradient(110deg,#171b2b,#20243a);border:1px solid #30354c;border-radius:24px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px #0009}
+.cart-round{width:42px;height:42px;border-radius:50%;background:#252b40;display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.cart-summary{font-size:12px;color:#aeb2c2;flex:1}
+.cart-total{font-size:14px;font-weight:bold;white-space:nowrap}
+.bottom-cart .checkout-mini{border:0;border-radius:24px;padding:12px 16px;color:white;background:linear-gradient(110deg,var(--blue),var(--purple));font-size:12px;font-weight:bold;white-space:nowrap}
+.bottom-nav{position:fixed;z-index:21;left:12px;right:12px;bottom:8px;height:63px;background:#171a29f5;border:1px solid #2b2e42;border-radius:22px;display:grid;grid-template-columns:repeat(5,1fr);box-shadow:0 8px 30px #000b;backdrop-filter:blur(14px)}
+.nav-btn{border:0;background:transparent;color:#9297aa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px}
+.nav-btn .nav-icon{font-size:20px;line-height:22px}
+.nav-btn.active{color:#b66bff;text-shadow:0 0 12px #a12cff}
+.nav-btn.active .nav-icon{filter:drop-shadow(0 0 7px #a12cff)}
+#newOrderNotification{display:none;background:var(--green);color:#10121f;padding:12px;border-radius:9px;margin:12px 0;font-weight:bold}
+footer{text-align:center;color:#969bad;padding:22px 15px 25px;font-size:12px}
+footer strong{color:white}
+@media(min-width:700px){
+ .app-shell{max-width:760px;margin:auto}
+ .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 18px 25px}
+ .product img{height:170px}.product h3{font-size:15px}.product .category-label{font-size:12px}.price{font-size:16px}.add-btn{font-size:13px}
+ .sale-banner{min-height:190px}.sale-copy h2{font-size:30px}
+ .bottom-cart,.bottom-nav{max-width:720px;margin:auto}
 }
-
-/* 2. GENERAL TEXT */
-h1, h2, h3, h4 {
-color: #ffffff !important;
+@media(max-width:360px){
+ .product{padding:7px 6px}.product img{height:88px}.product h3{font-size:11px}.add-btn{font-size:10px}
+ .bottom-cart{gap:7px;padding:8px}.bottom-cart .checkout-mini{padding:11px}
 }
-
-p, span, label, small, li {
-color: #ffffff !important;
-}
-
-/* 3. PRODUCT CARDS */
-.product, .product-card {
-background: #11131f !important;
-color: #ffffff !important;
-border: 1px solid #34305c !important;
-border-radius: 18px !important;
-padding: 12px !important;
-box-shadow: 0 0 14px rgba(125, 60, 255, .18) !important;
-}
-
-/* Product images */
-.product img, .product-card img {
-border-radius: 14px !important;
-object-fit: contain !important;
-max-width: 100%;
-}
-
-/* Product names */
-.product h3, .product-card h3 {
-color: #ffffff !important;
-font-weight: bold !important;
-}
-
-/* Product prices - GREEN */
-.product .price,
-.product-card .price,
-.product-price,
-.price {
-color: #35d5a0 !important;
-font-size: 18px !important;
-font-weight: bold !important;
-}
-
-/* 4. BUTTONS */
-button, .checkout {
-background: linear-gradient(110deg, #168cff, #a12cff) !important;
-color: #ffffff !important;
-border: none !important;
-border-radius: 25px !important;
-box-shadow: 0 0 15px rgba(125, 60, 255, .4) !important;
-font-weight: bold !important;
-}
-
-/* Product buttons */
-.product button, .product-card button {
-color: #ffffff !important;
-}
-
-/* 5. INPUT FIELDS */
-input, select, textarea {
-background: #202334 !important;
-color: #ffffff !important;
-border: 1px solid #34394e !important;
-border-radius: 12px !important;
-padding: 12px !important;
-}
-
-/* 6. CART SECTION */
-#cart, .cart, .cart-box,
-#shoppingCart, .shopping-cart {
-background: #10121f !important;
-color: #ffffff !important;
-border: 1px solid #34305c !important;
-border-radius: 18px !important;
-box-shadow: 0 0 15px rgba(125, 60, 255, .2) !important;
-}
-
-/* Cart money - GREEN */
-#cart *,
-.cart *,
-#shoppingCart *,
-.shopping-cart * {
-color: #35d5a0 !important;
-}
-
-/* Cart headings - WHITE */
-#cart h1, #cart h2, #cart h3,
-.cart h1, .cart h2, .cart h3 {
-color: #ffffff !important;
-}
-
-/* Top cart button - WHITE */
-header button,
-header button *,
-header a {
-color: #ffffff !important;
-}
-
-/* 7. CHECKOUT SECTION */
-#checkout, .checkout-box,
-form.order-form {
-background: #10121f !important;
-color: #ffffff !important;
-border: 1px solid #34305c !important;
-border-radius: 18px !important;
-box-shadow: 0 0 15px rgba(125, 60, 255, .2) !important;
-}
-
-#checkout label,
-.checkout-box label {
-color: #ffffff !important;
-}
-
-#checkout input,
-#checkout select,
-#checkout textarea {
-background: #202334 !important;
-color: #ffffff !important;
-border: 1px solid #34394e !important;
-}
-
-#checkout button {
-color: #ffffff !important;
-}
-
-/* 8. ACCOUNT SECTION */
-#authBox, .auth-box {
-background: linear-gradient(145deg, #171a2b, #090b14) !important;
-color: #ffffff !important;
-border: 1px solid #30294f !important;
-border-radius: 20px !important;
-padding: 18px !important;
-box-shadow: 0 0 18px rgba(125, 60, 255, .18) !important;
-}
-
-/* Account headings */
-#authBox h1,
-#authBox h2,
-#authBox h3,
-.auth-box h1,
-.auth-box h2,
-.auth-box h3 {
-color: #ffffff !important;
-}
-
-/* Welcome Back - GREEN */
-#authBox h2,
-.auth-box h2 {
-color: #35d5a0 !important;
-}
-
-/* Account labels */
-#authBox label,
-.auth-box label {
-color: #ffffff !important;
-}
-
-/* Account inputs */
-#authBox input,
-.auth-box input {
-background: #202334 !important;
-color: #ffffff !important;
-border: 1px solid #34394e !important;
-border-radius: 12px !important;
-}
-
-/* Account buttons */
-#authBox button,
-.auth-box button {
-background: linear-gradient(110deg, #168cff, #a12cff) !important;
-color: #ffffff !important;
-border-radius: 25px !important;
-box-shadow: 0 0 12px rgba(125, 60, 255, .35) !important;
-    }
-  </style>
+</style>
 </head>
-
 <body>
-<!-- FLEXSTORE ADMIN DASHBOARD -->
-
-<section id="adminDashboard" style="
-  display:none;
-  background:#101b35;
-  color:white;
-  padding:25px 5%;
-  margin:20px 3%;
-  border-radius:12px;
-">
-
-  <h2 style="color:#35d5a0;">FlexStore NG Admin</h2>
-<div id="newOrderNotification" style="
-  display:none;
-  background:#35d5a0;
-  color:#101b35;
-  padding:15px;
-  margin:15px 0;
-  border-radius:8px;
-  font-weight:bold;
-">
-  🔔 New order received!
-</div>
-  <p>Welcome, Administrator.</p>
-
-  <div style="margin:20px 0;">
-    <h3>Total Orders: <span id="adminOrderCount">0</span></h3>
-    <h3 style="margin-top:12px;">
-  🔔 New Orders: <span id="newOrderCount">0</span>
-    </h3>
-  </div>
-
-  <button onclick="loadAdminOrders()" style="
-    padding:12px;
-    background:#35d5a0;
-    border:0;
-    border-radius:7px;
-    font-weight:bold;
-  ">
-    Refresh Orders
-  </button>
-
-  <div id="adminOrders" style="margin-top:20px;">
-    Loading orders...
-  </div>
-
-</section>
-  <!-- HEADER -->
-
-  <header>
-    <div class="logo">FlexStore NG</div>
-
-    <button class="cart"
-      onclick="document.getElementById('cart').scrollIntoView()">
-      🛒 Cart (<span id="count">0</span>)
-    </button>
+<div class="app-shell">
+  <header class="app-header">
+    <div><div class="eyebrow">Discover</div><h1>Premium Products</h1></div>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Wishlist" onclick="showPage('wishlist')">♡</button>
+      <button class="icon-btn" aria-label="Cart" onclick="showPage('cart')">🛒<span class="count-dot" id="headerCount">0</span></button>
+      <button class="icon-btn profile-dot" aria-label="Profile" onclick="showPage('profile')">♙</button>
+    </div>
   </header>
 
-  <!-- HERO -->
+  <div class="search-row">
+    <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search phones and accessories..." oninput="renderProducts()"></div>
+    <button class="filter-btn" aria-label="Categories" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">☷</button>
+  </div>
 
-  <section class="hero">
-    <h1>Your Favourite Tech Store</h1>
+  <div class="categories" id="categories">
+    <button class="active" onclick="setCategory('All',this)">All</button>
+    <button onclick="setCategory('Phones',this)">Phones</button>
+    <button onclick="setCategory('Accessories',this)">Accessories</button>
+    <button onclick="setCategory('Gadgets',this)">Gadgets</button>
+  </div>
 
-    <p>
-      Smartphones, accessories and gadgets at great prices.
-    </p>
-
-    <a href="#products">Shop Now</a>
+  <section class="sale-banner">
+    <div class="sale-copy"><h2>Summer Sale</h2><p>Special offers on selected tech products</p><button class="shop-now" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">Shop Now&nbsp; →</button></div>
+    <img class="sale-art" src="https://images.unsplash.com/photo-1505725513369-7b2e8c6b1b5a?w=700" alt="Premium headphones">
   </section>
 
-  <!-- SEARCH -->
-
-  <div class="search">
-    <input
-      id="search"
-      placeholder="Search phones and accessories..."
-      type="search"
-      oninput="renderProducts()"
-    >
-  </div>
-
-  <!-- CATEGORIES -->
-
-  <div class="categories">
-    <button class="active"
-      onclick="setCategory('All',this)">All</button>
-
-    <button
-      onclick="setCategory('Phones',this)">Phones</button>
-
-    <button
-      onclick="setCategory('Accessories',this)">Accessories</button>
-
-    <button
-      onclick="setCategory('Gadgets',this)">Gadgets</button>
-  </div>
-
-  <!-- PRODUCTS -->
-
-  <h2 id="products">Explore Our Products</h2>
-
+  <div class="section-heading"><h2 id="featured">Featured Products</h2><button class="text-action" onclick="setCategory('All',document.querySelector('.categories button'))">View All</button></div>
   <div class="products" id="productList"></div>
 
-  <!-- SHOPPING CART -->
+  <section class="page-panel" id="cartPage">
+    <h2>Shopping Cart</h2><div id="cartItems">Your cart is empty.</div>
+    <div class="total-line"><span>Total</span><strong>₦<span id="total">0</span></strong></div>
+    <button class="primary-btn" onclick="showPage('checkout')">Checkout&nbsp; →</button>
+  </section>
 
-  <section class="cart-area" id="cart">
+  <section class="page-panel" id="checkoutPage">
+    <h2>Checkout</h2>
+    <label class="form-field" for="customerName">Full Name</label><input id="customerName" type="text" placeholder="Enter your full name">
+    <label class="form-field" for="customerPhone">Phone Number</label><input id="customerPhone" type="tel" placeholder="Enter phone number">
+    <label class="form-field" for="customerAddress">Delivery Address</label><textarea id="customerAddress" placeholder="Enter delivery address"></textarea>
+    <label class="form-field" for="paymentMethod">Payment Method</label>
+    <select id="paymentMethod"><option value="Bank Transfer - OPay">Bank Transfer - OPay</option><option value="Cash on Delivery">Cash on Delivery</option></select>
+    <button class="primary-btn" id="placeOrderButton" onclick="placeOrder()">Place Order via WhatsApp</button>
+  </section>
 
-    <h2>🛒 Your Shopping Cart</h2>
+  <section class="page-panel" id="wishlistPage"><h2>My Wishlist</h2><div class="products" id="wishlistList" style="padding:0"></div></section>
 
-    <div id="cartItems">
-      Your cart is empty.
+  <section class="page-panel" id="ordersPage"><h2>My Orders</h2><div id="customerOrders">Log in to view orders placed through your account.</div><button class="primary-btn" onclick="loadCustomerOrders()" style="margin-top:14px">Refresh Orders</button></section>
+
+  <section class="page-panel" id="profilePage">
+    <h2>My Profile</h2>
+    <div class="auth-box" id="authBox">
+      <h2>FlexStore NG Account</h2><h3>Create Account</h3>
+      <input type="text" id="regName" placeholder="Full name"><input type="tel" id="regPhone" placeholder="Phone number"><input type="email" id="regEmail" placeholder="Email address"><input type="password" id="regPassword" placeholder="Password">
+      <button onclick="registerCustomer()">Create Account</button><hr><h3>Login</h3>
+      <input type="email" id="loginEmail" placeholder="Email address"><input type="password" id="loginPassword" placeholder="Password">
+      <button onclick="loginCustomer()">Login</button><p id="authMessage"></p><button onclick="logoutCustomer()">Logout</button>
     </div>
-
-    <p>
-      <strong>
-        Total: ₦<span id="total">0</span>
-      </strong>
-    </p>
-
-    <button class="checkout"
-      onclick="document.getElementById('checkout').scrollIntoView()">
-      Continue to Checkout
-    </button>
-
   </section>
 
-  <!-- CUSTOMER CHECKOUT -->
-
-  <section class="cart-area" id="checkout">
-
-    <h2>Customer Checkout</h2>
-
-    <label>Full Name</label>
-
-    <input
-      id="customerName"
-      type="text"
-      placeholder="Enter your full name"
-      required
-    >
-
-    <label>Phone Number</label>
-
-    <input
-      id="customerPhone"
-      type="tel"
-      placeholder="Enter phone number"
-      required
-    >
-
-    <label>Delivery Address</label>
-
-    <textarea
-      id="customerAddress"
-      placeholder="Enter delivery address"
-      required
-    ></textarea>
-
-    <label>Payment Method</label>
-
-    <select id="paymentMethod">
-      <option value="Bank Transfer - OPay">
-        Bank Transfer - OPay
-      </option>
-
-      <option value="Cash on Delivery">
-        Cash on Delivery
-      </option>
-    </select>
-
-    <button
-      class="checkout"
-      id="placeOrderButton"
-      onclick="placeOrder()"
-    >
-      Place Order via WhatsApp
-    </button>
-
+  <section class="admin-panel" id="adminDashboard">
+    <h2>FlexStore NG Admin</h2><div id="newOrderNotification">🔔 New order received!</div>
+    <p>Welcome, Administrator.</p><div style="margin:16px 0"><h3>Total Orders: <span id="adminOrderCount">0</span></h3><h3 style="margin-top:10px">🔔 New Orders: <span id="newOrderCount">0</span></h3></div>
+    <button class="primary-btn" onclick="loadAdminOrders()">Refresh Orders</button><div id="adminOrders" style="margin-top:16px">Loading orders...</div>
   </section>
-
-  <!-- CUSTOMER ACCOUNT -->
-
-  <section class="auth-box" id="authBox">
-
-    <h2>FlexStore NG Account</h2>
-
-    <h3>Create Account</h3>
-
-    <input
-      type="text"
-      id="regName"
-      placeholder="Full name"
-    >
-
-    <input
-      type="tel"
-      id="regPhone"
-      placeholder="Phone number"
-    >
-
-    <input
-      type="email"
-      id="regEmail"
-      placeholder="Email address"
-    >
-
-    <input
-      type="password"
-      id="regPassword"
-      placeholder="Password"
-    >
-
-    <button onclick="registerCustomer()">
-      Create Account
-    </button>
-
-    <hr>
-
-    <h3>Login</h3>
-
-    <input
-      type="email"
-      id="loginEmail"
-      placeholder="Email address"
-    >
-
-    <input
-      type="password"
-      id="loginPassword"
-      placeholder="Password"
-    >
-
-    <button onclick="loginCustomer()">
-      Login
-    </button>
-
-    <p id="authMessage"></p>
-
-    <button onclick="logoutCustomer()">
-      Logout
-    </button>
-
-  </section>
-
-  <!-- FOOTER -->
-
-  <footer>
-    <h3>FlexStore NG</h3>
-
-    <p>Your trusted destination for phones and gadgets.</p>
-
-    <p>© 2026 FlexStore NG. All rights reserved.</p>
-  </footer>
-
-  <!-- SUPABASE LIBRARY -->
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- =========================
-       FLEXSTORE NG - JAVASCRIPT
-  ========================== -->
-
-  <script>
-
-    // SUPABASE CONFIGURATION
-
-    const SUPABASE_URL =
-      "https://xueejrrealsrsbgdgham.supabase.co";
-
-    const SUPABASE_KEY =
-      "sb_publishable_KUWUpe5b8FNxXgMhn67pNw_hBqzrCVY";
-
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-    // PRODUCT DATABASE
-
-    const products = [
-
-      {
-        name: "iPhone 15",
-        price: 850000,
-        category: "Phones",
-        image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"
-      },
-
-      {
-        name: "iPhone 15 Pro Max",
-        price: 1450000,
-        category: "Phones",
-        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
-      },
-
-      {
-        name: "iPhone 16",
-        price: 1100000,
-        category: "Phones",
-        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"
-      },
-
-      {
-        name: "Samsung Galaxy S24",
-        price: 780000,
-        category: "Phones",
-        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
-      },
-
-      {
-        name: "Samsung Galaxy A55",
-        price: 480000,
-        category: "Phones",
-        image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"
-      },
-
-      {
-        name: "Redmi Note 13",
-        price: 250000,
-        category: "Phones",
-        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"
-      },
-
-      {
-        name: "Redmi Note 14",
-        price: 320000,
-        category: "Phones",
-        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
-      },
-
-      {
-        name: "Tecno Camon 30",
-        price: 290000,
-        category: "Phones",
-        image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"
-      },
-
-      {
-        name: "Tecno Spark 20",
-        price: 180000,
-        category: "Phones",
-        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"
-      },
-
-      {
-        name: "Infinix Note 40",
-        price: 260000,
-        category: "Phones",
-        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
-      },
-
-      {
-        name: "Oppo Reno 11",
-        price: 420000,
-        category: "Phones",
-        image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"
-      },
-
-      {
-        name: "Vivo V30",
-        price: 390000,
-        category: "Phones",
-        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"
-      },
-
-      {
-        name: "Oraimo Earbuds",
-        price: 35000,
-        category: "Accessories",
-        image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500"
-      },
-
-      {
-        name: "Fast Charger",
-        price: 15000,
-        category: "Accessories",
-        image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"
-      },
-
-      {
-        name: "Power Bank",
-        price: 35000,
-        category: "Gadgets",
-        image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500"
-      },
-
-      {
-        name: "Smart Watch",
-        price: 45000,
-        category: "Gadgets",
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
-      },
-
-      {
-        name: "Bluetooth Speaker",
-        price: 40000,
-        category: "Gadgets",
-        image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"
-      }
-
-    ];
-
-    // GLOBAL VARIABLES
-
-    let cart = [];
-    let category = "All";
-    let isSubmittingOrder = false;
-
-    // CURRENCY FORMATTER
-
-    function formatPrice(amount) {
-      return amount.toLocaleString("en-NG");
-    }
-
-    // PRODUCT CATEGORY
-
-    function setCategory(value, button) {
-
-      category = value;
-
-      document.querySelectorAll(".categories button")
-        .forEach(b => b.classList.remove("active"));
-
-      button.classList.add("active");
-
-      renderProducts();
-    }
-
-    // DISPLAY PRODUCTS
-
-    function renderProducts() {
-
-      const query = document
-        .getElementById("search")
-        .value.toLowerCase();
-
-      const filtered = products.filter(p =>
-        (category === "All" || p.category === category) &&
-        p.name.toLowerCase().includes(query)
-      );
-
-      document.getElementById("productList").innerHTML =
-        filtered.map(p => `
-
-          <div class="product">
-
-            <img src="${p.image}" alt="${p.name}">
-
-            <h3>${p.name}</h3>
-
-            <div class="price">
-              ₦${formatPrice(p.price)}
-            </div>
-
-            <button onclick="showDetails(${products.indexOf(p)})">
-              View Details
-            </button>
-
-            <br><br>
-
-            <button onclick="addToCart(${products.indexOf(p)})">
-              Add to Cart
-            </button>
-
-          </div>
-
-        `).join("") || "<p>No products found.</p>";
-
-    }
-
-    // PRODUCT DETAILS
-
-    function showDetails(index) {
-
-      const p = products[index];
-
-      alert(
-        "PRODUCT: " + p.name +
-        "\nCATEGORY: " + p.category +
-        "\nPRICE: ₦" + formatPrice(p.price) +
-        "\n\nContact us on WhatsApp for specifications, storage and availability."
-      );
-
-    }
-
-    // ADD TO CART
-
-    function addToCart(index) {
-
-      cart.push(products[index]);
-
-      updateCart();
-
-    }
-
-    // UPDATE CART
-
-    function updateCart() {
-
-      document.getElementById("count").textContent =
-        cart.length;
-
-      document.getElementById("cartItems").innerHTML =
-        cart.length
-          ? cart.map((p, i) => `
-
-              <p>
-                ${p.name} — ₦${formatPrice(p.price)}
-
-                <button onclick="removeItem(${i})">
-                  Remove
-                </button>
-              </p>
-
-            `).join("")
-          : "Your cart is empty.";
-
-      const total = cart.reduce(
-        (sum, p) => sum + p.price,
-        0
-      );
-
-      document.getElementById("total").textContent =
-        formatPrice(total);
-
-    }
-
-    // REMOVE CART ITEM
-
-    function removeItem(index) {
-
-      cart.splice(index, 1);
-
-      updateCart();
-
-    }
-
-    // CUSTOMER CHECKOUT AND ORDER
-
-    async function placeOrder() {
-
-      if (isSubmittingOrder) {
-        return;
-      }
-
-      const name = document
-        .getElementById("customerName")
-        .value.trim();
-
-      const customerPhone = document
-        .getElementById("customerPhone")
-        .value.trim();
-
-      const address = document
-        .getElementById("customerAddress")
-        .value.trim();
-
-      const payment = document
-        .getElementById("paymentMethod")
-        .value;
-
-      const button = document.getElementById("placeOrderButton");
-
-      if (!name || !customerPhone || !address) {
-        alert("Please complete all checkout details.");
-        return;
-      }
-
-      if (!/^[0-9+\s()-]{7,20}$/.test(customerPhone)) {
-        alert("Please enter a valid phone number.");
-        return;
-      }
-
-      if (cart.length === 0) {
-        alert("Your shopping cart is empty!");
-        return;
-      }
-
-      const total = cart.reduce(
-        (sum, p) => sum + p.price,
-        0
-      );
-
-      isSubmittingOrder = true;
-      button.disabled = true;
-      button.textContent = "Processing Order...";
-
-      try {
-
-        const {
-          data: userData,
-          error: userError
-        } = await supabaseClient.auth.getUser();
-
-        if (userError) {
-          throw new Error(
-            "Could not check customer account. Please try again."
-          );
-        }
-
-        const user = userData.user;
-
-        const {
-          error: orderError
-        } = await supabaseClient
-          .from("orders")
-          .insert({
-
-            customer_id: user ? user.id : null,
-            customer_name: name,
-            customer_phone: customerPhone,
-            delivery_address: address,
-            payment_method: payment,
-            items: cart,
-            total_amount: total,
-            status: "Pending"
-
-          });
-
-        if (orderError) {
-          throw orderError;
-        }
-
-        const items = cart.map(p =>
-          p.name + " - ₦" + formatPrice(p.price)
-        ).join("\n");
-
-        const message =
-          "NEW FLEXSTORE NG ORDER\n\n" +
-          "Customer: " + name + "\n" +
-          "Phone: " + customerPhone + "\n" +
-          "Address: " + address + "\n" +
-          "Payment: " + payment + "\n\n" +
-          "ORDER DETAILS:\n" + items +
-          "\n\nTOTAL: ₦" + formatPrice(total) +
-          "\n\nPlease confirm my order.";
-
-        const url =
-          "https://wa.me/2348144488418?text=" +
-          encodeURIComponent(message);
-
-        alert("Your order has been saved successfully!");
-
-        window.open(url, "_blank");
-
-        cart = [];
-        updateCart();
-
-        document.getElementById("customerName").value = "";
-        document.getElementById("customerPhone").value = "";
-        document.getElementById("customerAddress").value = "";
-
-      } catch (error) {
-
-        alert(
-          "Order could not be completed: " +
-          (error.message || "Please try again.")
-        );
-
-      } finally {
-
-        isSubmittingOrder = false;
-        button.disabled = false;
-        button.textContent = "Place Order via WhatsApp";
-
-      }
-
-    }
-
-    // CUSTOMER REGISTRATION
-
-// CHECK FLEXSTORE ADMIN ACCESS
-
-async function checkAdminAccess() {
-
-  const adminPanel = document.getElementById("adminDashboard");
-
-  adminPanel.style.display = "none";
-
-  const { data: { user }, error } =
-    await supabaseClient.auth.getUser();
-
-  if (error || !user) return;
-
-  const { data: profile, error: profileError } =
-    await supabaseClient
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .maybeSingle();
-
-  if (profileError) {
-    console.error("Admin check failed:", profileError.message);
-    return;
-  }
-
-  if (profile && profile.role === "admin") {
-    adminPanel.style.display = "block";
-    loadAdminOrders();
+  <footer><strong>FlexStore NG</strong><p>Your trusted destination for phones and gadgets.</p><p style="margin-top:8px">© 2026 FlexStore NG. All rights reserved.</p></footer>
+</div>
+
+<div class="bottom-cart">
+  <div class="cart-round">🛒</div><div class="cart-summary"><span id="bottomCount">0 Items</span></div><div class="cart-total">₦<span id="bottomTotal">0</span></div>
+  <button class="checkout-mini" onclick="showPage('cart')">Checkout&nbsp; →</button>
+</div>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button class="nav-btn active" data-page="home" onclick="showPage('home',this)"><span class="nav-icon">⌂</span>Home</button>
+  <button class="nav-btn" data-page="categories" onclick="showPage('categories',this)"><span class="nav-icon">▦</span>Categories</button>
+  <button class="nav-btn" data-page="orders" onclick="showPage('orders',this)"><span class="nav-icon">▤</span>Orders</button>
+  <button class="nav-btn" data-page="wishlist" onclick="showPage('wishlist',this)"><span class="nav-icon">♡</span>Wishlist</button>
+  <button class="nav-btn" data-page="profile" onclick="showPage('profile',this)"><span class="nav-icon">♙</span>Profile</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://xueejrrealsrsbgdgham.supabase.co";
+const SUPABASE_KEY="sb_publishable_KUWUpe5b8FNxXgMhn67pNw_hBqzrCVY";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const products=[
+{name:"iPhone 15",price:850000,category:"Phones",image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"},
+{name:"iPhone 15 Pro Max",price:1450000,category:"Phones",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
+{name:"iPhone 16",price:1100000,category:"Phones",image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"},
+{name:"Samsung Galaxy S24",price:780000,category:"Phones",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
+{name:"Samsung Galaxy A55",price:480000,category:"Phones",image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"},
+{name:"Redmi Note 13",price:250000,category:"Phones",image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"},
+{name:"Redmi Note 14",price:320000,category:"Phones",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
+{name:"Tecno Camon 30",price:290000,category:"Phones",image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"},
+{name:"Tecno Spark 20",price:180000,category:"Phones",image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"},
+{name:"Infinix Note 40",price:260000,category:"Phones",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
+{name:"Oppo Reno 11",price:420000,category:"Phones",image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500"},
+{name:"Vivo V30",price:390000,category:"Phones",image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"},
+{name:"Oraimo Earbuds",price:35000,category:"Accessories",image:"https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500"},
+{name:"Fast Charger",price:15000,category:"Accessories",image:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"},
+{name:"Power Bank",price:35000,category:"Gadgets",image:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500"},
+{name:"Smart Watch",price:45000,category:"Gadgets",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
+{name:"Bluetooth Speaker",price:40000,category:"Gadgets",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"}
+];
+
+let cart=[];
+let category="All";
+let wishlist=JSON.parse(localStorage.getItem("flexstoreWishlist")||"[]");
+let isSubmittingOrder=false;
+
+function formatPrice(amount){return Number(amount).toLocaleString("en-NG");}
+function showPage(page,button){
+  document.querySelectorAll(".page-panel").forEach(el=>el.classList.remove("active"));
+  if(page==="cart")document.getElementById("cartPage").classList.add("active");
+  if(page==="checkout"){document.getElementById("checkoutPage").classList.add("active");}
+  if(page==="wishlist"){document.getElementById("wishlistPage").classList.add("active");renderWishlist();}
+  if(page==="orders"){document.getElementById("ordersPage").classList.add("active");loadCustomerOrders();}
+  if(page==="profile"){document.getElementById("profilePage").classList.add("active");}
+  if(page==="categories"){document.getElementById("categories").scrollIntoView({behavior:"smooth"});}
+  if(page==="home"){document.getElementById("featured").scrollIntoView({behavior:"smooth"});}
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  if(button && button.classList.contains("nav-btn"))button.classList.add("active");
+  if(["cart","checkout","wishlist","orders","profile"].includes(page)){
+    const target=document.getElementById(page==="cart"?"cartPage":page==="checkout"?"checkoutPage":page==="wishlist"?"wishlistPage":page==="orders"?"ordersPage":"profilePage");
+    target.scrollIntoView({behavior:"smooth",block:"start"});
   }
 }
+function setCategory(value,button){
+  category=value;
+  document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+  if(button)button.classList.add("active");
+  renderProducts();
+}
+function productCard(p){
+  const index=products.indexOf(p),saved=wishlist.includes(index);
+  return `<article class="product">
+    <button class="wish-btn ${saved?"active":""}" aria-label="Toggle wishlist" onclick="toggleWishlist(${index})">${saved?"♥":"♡"}</button>
+    <img src="${p.image}" alt="${p.name}" loading="lazy">
+    <h3>${p.name}</h3><div class="category-label">${p.category}</div>
+    <div class="price">₦${formatPrice(p.price)}</div>
+    <div class="product-actions"><button class="add-btn" onclick="addToCart(${index})">＋ Add</button></div>
+    <button class="view-btn" onclick="showDetails(${index})">View details</button>
+  </article>`;
+}
+function renderProducts(){
+  const query=document.getElementById("search").value.toLowerCase().trim();
+  const filtered=products.filter(p=>(category==="All"||p.category===category)&&p.name.toLowerCase().includes(query));
+  document.getElementById("productList").innerHTML=filtered.map(productCard).join("")||'<div class="empty-state">No products found.</div>';
+}
+function toggleWishlist(index){
+  wishlist=wishlist.includes(index)?wishlist.filter(i=>i!==index):[...wishlist,index];
+  localStorage.setItem("flexstoreWishlist",JSON.stringify(wishlist));
+  renderProducts();renderWishlist();
+}
+function renderWishlist(){
+  const box=document.getElementById("wishlistList");
+  box.innerHTML=wishlist.length?wishlist.map(i=>products[i]).filter(Boolean).map(productCard).join(""):'<div class="empty-state">Your wishlist is empty. Tap the ♡ on a product to save it here.</div>';
+}
+function showDetails(index){
+  const p=products[index];
+  alert("PRODUCT: "+p.name+"\nCATEGORY: "+p.category+"\nPRICE: ₦"+formatPrice(p.price)+"\n\nContact us on WhatsApp for specifications, storage and availability.");
+}
+function addToCart(index){cart.push(products[index]);updateCart();}
+function updateCart(){
+  const count=cart.length,total=cart.reduce((sum,p)=>sum+p.price,0);
+  document.getElementById("headerCount").textContent=count;
+  document.getElementById("bottomCount").textContent=count+" Item"+(count===1?"":"s");
+  document.getElementById("bottomTotal").textContent=formatPrice(total);
+  document.getElementById("cartItems").innerHTML=count?cart.map((p,i)=>`<div class="cart-line"><span>${p.name}<br><strong>₦${formatPrice(p.price)}</strong></span><button class="remove-btn" onclick="removeItem(${i})">Remove</button></div>`).join(""):"Your cart is empty.";
+  document.getElementById("total").textContent=formatPrice(total);
+}
+function removeItem(index){cart.splice(index,1);updateCart();}
 
-// FLEXSTORE NEW ORDER TRACKING
-
-function updateNewOrderNotification(orders) {
-
-  const notification =
-    document.getElementById("newOrderNotification");
-
-  const counter =
-    document.getElementById("newOrderCount");
-
-  const newOrders = orders.filter(
-    order => order.status === "Pending"
-  );
-
-  counter.textContent = newOrders.length;
-
-  notification.style.display =
-    newOrders.length > 0 ? "block" : "none";
-
-  notification.textContent =
-    "🔔 " + newOrders.length +
-    " pending order(s) need attention!";
+async function placeOrder(){
+  if(isSubmittingOrder)return;
+  const name=document.getElementById("customerName").value.trim();
+  const customerPhone=document.getElementById("customerPhone").value.trim();
+  const address=document.getElementById("customerAddress").value.trim();
+  const payment=document.getElementById("paymentMethod").value;
+  const button=document.getElementById("placeOrderButton");
+  if(!name||!customerPhone||!address){alert("Please complete all checkout details.");return;}
+  if(!/^[0-9+\s()-]{7,20}$/.test(customerPhone)){alert("Please enter a valid phone number.");return;}
+  if(!cart.length){alert("Your shopping cart is empty!");return;}
+  const total=cart.reduce((sum,p)=>sum+p.price,0);
+  isSubmittingOrder=true;button.disabled=true;button.textContent="Processing Order...";
+  try{
+    const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+    if(userError)throw new Error("Could not check customer account. Please try again.");
+    const user=userData.user;
+    const {error:orderError}=await supabaseClient.from("orders").insert({
+      customer_id:user?user.id:null,customer_name:name,customer_phone:customerPhone,
+      delivery_address:address,payment_method:payment,items:cart,total_amount:total,status:"Pending"
+    });
+    if(orderError)throw orderError;
+    const items=cart.map(p=>p.name+" - ₦"+formatPrice(p.price)).join("\n");
+    const message="NEW FLEXSTORE NG ORDER\n\nCustomer: "+name+"\nPhone: "+customerPhone+"\nAddress: "+address+"\nPayment: "+payment+"\n\nORDER DETAILS:\n"+items+"\n\nTOTAL: ₦"+formatPrice(total)+"\n\nPlease confirm my order.";
+    const url="https://wa.me/2348144488418?text="+encodeURIComponent(message);
+    alert("Your order has been saved successfully!");
+    window.open(url,"_blank");
+    cart=[];updateCart();
+    document.getElementById("customerName").value="";
+    document.getElementById("customerPhone").value="";
+    document.getElementById("customerAddress").value="";
+    showPage("home");
+  }catch(error){alert("Order could not be completed: "+(error.message||"Please try again."));}
+  finally{isSubmittingOrder=false;button.disabled=false;button.textContent="Place Order via WhatsApp";}
 }
 
-    // LOAD ADMIN ORDERS
-async function loadAdminOrders() {
-  const ordersBox = document.getElementById("adminOrders");
-  const countBox = document.getElementById("adminOrderCount");
-
-  ordersBox.textContent = "Loading orders...";
-
-  const { data: { user } } =
-    await supabaseClient.auth.getUser();
-
-  if (!user) {
-    ordersBox.textContent = "Please log in.";
-    return;
-  }
-
-  const { data: profile } = await supabaseClient
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (!profile || profile.role !== "admin") {
-    ordersBox.textContent = "Admin access denied.";
-    return;
-  }
-
-  const { data: orders, error } = await supabaseClient
-    .from("orders")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    ordersBox.textContent = "Could not load orders: " + error.message;
-    return;
-  }
-
-  countBox.textContent = orders.length;
-updateNewOrderNotification(orders);
-  if (orders.length === 0) {
-    ordersBox.textContent = "No orders yet.";
-    return;
-  }
-
-  ordersBox.innerHTML = orders.map(order => `
-    <div style="background:#182747;padding:15px;margin:12px 0;border-radius:8px;">
-      <h3>${escapeAdminText(order.customer_name)}</h3>
-      <p>Phone: ${escapeAdminText(order.customer_phone)}</p>
-      <p>Address: ${escapeAdminText(order.delivery_address)}</p>
-      <p>Payment: ${escapeAdminText(order.payment_method)}</p>
-      <p>Total: ₦${Number(order.total_amount).toLocaleString("en-NG")}</p>
-      <p>Status: ${escapeAdminText(order.status)}</p>
-
-<select
-  onchange="updateOrderStatus('${order.id}', this.value)"
-  style="padding:10px;border-radius:6px;margin-top:8px;"
->
-  <option value="Pending" ${order.status === "Pending" ? "selected" : ""}>Pending</option>
-  <option value="Processing" ${order.status === "Processing" ? "selected" : ""}>Processing</option>
-  <option value="Shipped" ${order.status === "Shipped" ? "selected" : ""}>Shipped</option>
-  <option value="Delivered" ${order.status === "Delivered" ? "selected" : ""}>Delivered</option>
-</select>
-      <p>Date: ${escapeAdminText(order.created_at)}</p>
-      <p>Items: ${escapeAdminText(JSON.stringify(order.items))}</p>
-    </div>
-  `).join("");
+async function registerCustomer(){
+  const name=document.getElementById("regName").value.trim();
+  const phone=document.getElementById("regPhone").value.trim();
+  const email=document.getElementById("regEmail").value.trim();
+  const password=document.getElementById("regPassword").value;
+  const message=document.getElementById("authMessage");
+  if(!name||!phone||!email||!password){message.textContent="Please fill in all fields.";return;}
+  if(password.length<6){message.textContent="Password must contain at least 6 characters.";return;}
+  message.textContent="Creating account...";
+  const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name,phone}}});
+  if(error){message.textContent=error.message;return;}
+  message.textContent=data.session?"Account created successfully!":"Account created! Check your email to confirm it.";
 }
-
-// UPDATE ORDER STATUS IN SUPABASE
-
-async function updateOrderStatus(orderId, newStatus) {
-
-  const allowedStatuses = [
-    "Pending",
-    "Processing",
-    "Shipped",
-    "Delivered"
-  ];
-
-  if (!allowedStatuses.includes(newStatus)) {
-    alert("Invalid order status.");
-    return;
-  }
-
-  const { data: { user } } =
-    await supabaseClient.auth.getUser();
-
-  if (!user) {
-    alert("Please log in as administrator.");
-    return;
-  }
-
-  const { data: profile } = await supabaseClient
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (!profile || profile.role !== "admin") {
-    alert("Admin access denied.");
-    return;
-  }
-
-  const { error } = await supabaseClient
-    .from("orders")
-    .update({ status: newStatus })
-    .eq("id", orderId);
-
-  if (error) {
-    alert("Status update failed: " + error.message);
-    loadAdminOrders();
-    return;
-  }
-
-  alert("Order status updated successfully!");
-
-  loadAdminOrders();
+async function loginCustomer(){
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
+  const message=document.getElementById("authMessage");
+  if(!email||!password){message.textContent="Enter your email and password.";return;}
+  message.textContent="Logging in...";
+  try{
+    const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    const {data:{user}}=await supabaseClient.auth.getUser();
+    const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("full_name").eq("id",user.id).maybeSingle();
+    if(profileError){message.textContent="Login successful, but profile could not load.";return;}
+    message.textContent=profile?"Welcome back, "+profile.full_name+"! 🎉":"Login successful! Welcome to FlexStore NG.";
+    await checkAdminAccess();
+  }catch(error){message.textContent=error.message;}
 }
-
-// SAFELY DISPLAY CUSTOMER INFORMATION
-function escapeAdminText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[character]);
-  }
-    async function registerCustomer() {
-
-      const name = document
-        .getElementById("regName")
-        .value.trim();
-
-      const phone = document
-        .getElementById("regPhone")
-        .value.trim();
-
-      const email = document
-        .getElementById("regEmail")
-        .value.trim();
-
-      const password = document
-        .getElementById("regPassword")
-        .value;
-
-      const message = document.getElementById("authMessage");
-
-      if (!name || !phone || !email || !password) {
-
-        message.textContent =
-          "Please fill in all fields.";
-
-        return;
-      }
-
-      if (password.length < 6) {
-
-        message.textContent =
-          "Password must contain at least 6 characters.";
-
-        return;
-      }
-
-      message.textContent = "Creating account...";
-
-      const { data, error } =
-        await supabaseClient.auth.signUp({
-
-          email: email,
-          password: password,
-
-          options: {
-            data: {
-              full_name: name,
-              phone: phone
-            }
-          }
-
-        });
-
-      if (error) {
-
-        message.textContent = error.message;
-
-        return;
-      }
-
-      message.textContent = data.session
-        ? "Account created successfully!"
-        : "Account created! Check your email to confirm it.";
-
-    }
-
-    // CUSTOMER LOGIN
-
-    async function loginCustomer() {
-
-      const email = document
-        .getElementById("loginEmail")
-        .value.trim();
-
-      const password = document
-        .getElementById("loginPassword")
-        .value;
-
-      const message = document.getElementById("authMessage");
-
-      if (!email || !password) {
-
-        message.textContent =
-          "Enter your email and password.";
-
-        return;
-      }
-
-      message.textContent = "Logging in...";
-
-      try {
-
-        const { error } =
-          await supabaseClient.auth.signInWithPassword({
-
-            email,
-            password
-
-          });
-
-        if (error) {
-          throw error;
-        }
-
-        const {
-          data: { user }
-        } = await supabaseClient.auth.getUser();
-
-        const {
-          data: profile,
-          error: profileError
-        } = await supabaseClient
-          .from("profiles")
-          .select("full_name")
-          .eq("id", user.id)
-          .maybeSingle();
-
-        if (profileError) {
-
-          message.textContent =
-            "Login successful, but profile could not load.";
-
-          return;
-        }
-
-        message.textContent = profile
-          ? "Welcome back, " + profile.full_name + "! 🎉"
-          : "Login successful! Welcome to FlexStore NG.";
-        await checkAdminAccess();
-      } catch (error) {
-
-        message.textContent = error.message;
-
-      }
-
-    }
-
-    // CUSTOMER LOGOUT
-
-    async function logoutCustomer() {
-
-      const message = document.getElementById("authMessage");
-
-      const { error } =
-        await supabaseClient.auth.signOut();
-
-      message.textContent = error
-        ? error.message
-        : "You have logged out.";
-
-    }
-
-    // INITIALIZE WEBSITE
-
-    renderProducts();
-checkAdminAccess();
-    updateCart();
-
-  </script>
-
+async function logoutCustomer(){
+  const {error}=await supabaseClient.auth.signOut();
+  document.getElementById("authMessage").textContent=error?error.message:"You have logged out.";
+  document.getElementById("adminDashboard").style.display="none";
+}
+async function loadCustomerOrders(){
+  const box=document.getElementById("customerOrders");
+  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!user){box.textContent="Log in to view orders placed through your account.";return;}
+  box.textContent="Loading your orders...";
+  const {data:orders,error}=await supabaseClient.from("orders").select("id,created_at,total_amount,status,items").eq("customer_id",user.id).order("created_at",{ascending:false});
+  if(error){box.textContent="Could not load orders: "+error.message;return;}
+  if(!orders.length){box.textContent="You have no orders yet.";return;}
+  box.innerHTML=orders.map(o=>`<div class="order-card"><div><strong>${escapeAdminText(o.status)}</strong><br><small>${escapeAdminText(new Date(o.created_at).toLocaleString())}</small><br><small>${Array.isArray(o.items)?o.items.map(i=>escapeAdminText(i.name)).join(", "):"Order items"}</small></div><strong>₦${formatPrice(o.total_amount)}</strong></div>`).join("");
+}
+async function checkAdminAccess(){
+  const adminPanel=document.getElementById("adminDashboard");adminPanel.style.display="none";
+  const {data:{user},error}=await supabaseClient.auth.getUser();
+  if(error||!user)return;
+  const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("role").eq("id",user.id).maybeSingle();
+  if(profileError){console.error("Admin check failed:",profileError.message);return;}
+  if(profile&&profile.role==="admin"){adminPanel.style.display="block";loadAdminOrders();}
+}
+function updateNewOrderNotification(orders){
+  const notification=document.getElementById("newOrderNotification");
+  const counter=document.getElementById("newOrderCount");
+  const pending=orders.filter(order=>order.status==="Pending");
+  counter.textContent=pending.length;
+  notification.style.display=pending.length?"block":"none";
+  notification.textContent="🔔 "+pending.length+" pending order(s) need attention!";
+}
+async function loadAdminOrders(){
+  const ordersBox=document.getElementById("adminOrders"),countBox=document.getElementById("adminOrderCount");
+  ordersBox.textContent="Loading orders...";
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(!user){ordersBox.textContent="Please log in.";return;}
+  const {data:profile}=await supabaseClient.from("profiles").select("role").eq("id",user.id).maybeSingle();
+  if(!profile||profile.role!=="admin"){ordersBox.textContent="Admin access denied.";return;}
+  const {data:orders,error}=await supabaseClient.from("orders").select("*").order("created_at",{ascending:false});
+  if(error){ordersBox.textContent="Could not load orders: "+error.message;return;}
+  countBox.textContent=orders.length;updateNewOrderNotification(orders);
+  if(!orders.length){ordersBox.textContent="No orders yet.";return;}
+  ordersBox.innerHTML=orders.map(order=>`<div class="admin-order"><h3>${escapeAdminText(order.customer_name)}</h3><p>Phone: ${escapeAdminText(order.customer_phone)}</p><p>Address: ${escapeAdminText(order.delivery_address)}</p><p>Payment: ${escapeAdminText(order.payment_method)}</p><p>Total: ₦${formatPrice(order.total_amount)}</p><p>Status: ${escapeAdminText(order.status)}</p><select onchange="updateOrderStatus('${order.id}',this.value)"><option value="Pending" ${order.status==="Pending"?"selected":""}>Pending</option><option value="Processing" ${order.status==="Processing"?"selected":""}>Processing</option><option value="Shipped" ${order.status==="Shipped"?"selected":""}>Shipped</option><option value="Delivered" ${order.status==="Delivered"?"selected":""}>Delivered</option></select><p>Date: ${escapeAdminText(order.created_at)}</p><p>Items: ${escapeAdminText(JSON.stringify(order.items))}</p></div>`).join("");
+}
+async function updateOrderStatus(orderId,newStatus){
+  const allowed=["Pending","Processing","Shipped","Delivered"];
+  if(!allowed.includes(newStatus)){alert("Invalid order status.");return;}
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(!user){alert("Please log in as administrator.");return;}
+  const {data:profile}=await supabaseClient.from("profiles").select("role").eq("id",user.id).maybeSingle();
+  if(!profile||profile.role!=="admin"){alert("Admin access denied.");return;}
+  const {error}=await supabaseClient.from("orders").update({status:newStatus}).eq("id",orderId);
+  if(error){alert("Status update failed: "+error.message);loadAdminOrders();return;}
+  alert("Order status updated successfully!");loadAdminOrders();
+}
+function escapeAdminText(value){
+  return String(value??"").replace(/[&<>"']/g,character=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[character]));
+}
+renderProducts();updateCart();checkAdminAccess();
+</script>
 </body>
 </html>
