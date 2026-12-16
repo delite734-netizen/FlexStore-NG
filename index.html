@@ -327,6 +327,194 @@
         margin: 15px 3%;
         padding: 18px;
       }
+    } /* =====================================
+FLEXSTORE NG - PREMIUM DARK DESIGN
+===================================== */
+
+/* 1. MAIN WEBSITE */
+body {
+background: #080a12 !important;
+color: #ffffff !important;
+font-family: Arial, sans-serif !important;
+}
+
+header, nav {
+background: #10121f !important;
+color: #ffffff !important;
+}
+
+/* 2. GENERAL TEXT */
+h1, h2, h3, h4 {
+color: #ffffff !important;
+}
+
+p, span, label, small, li {
+color: #ffffff !important;
+}
+
+/* 3. PRODUCT CARDS */
+.product, .product-card {
+background: #11131f !important;
+color: #ffffff !important;
+border: 1px solid #34305c !important;
+border-radius: 18px !important;
+padding: 12px !important;
+box-shadow: 0 0 14px rgba(125, 60, 255, .18) !important;
+}
+
+/* Product images */
+.product img, .product-card img {
+border-radius: 14px !important;
+object-fit: contain !important;
+max-width: 100%;
+}
+
+/* Product names */
+.product h3, .product-card h3 {
+color: #ffffff !important;
+font-weight: bold !important;
+}
+
+/* Product prices - GREEN */
+.product .price,
+.product-card .price,
+.product-price,
+.price {
+color: #35d5a0 !important;
+font-size: 18px !important;
+font-weight: bold !important;
+}
+
+/* 4. BUTTONS */
+button, .checkout {
+background: linear-gradient(110deg, #168cff, #a12cff) !important;
+color: #ffffff !important;
+border: none !important;
+border-radius: 25px !important;
+box-shadow: 0 0 15px rgba(125, 60, 255, .4) !important;
+font-weight: bold !important;
+}
+
+/* Product buttons */
+.product button, .product-card button {
+color: #ffffff !important;
+}
+
+/* 5. INPUT FIELDS */
+input, select, textarea {
+background: #202334 !important;
+color: #ffffff !important;
+border: 1px solid #34394e !important;
+border-radius: 12px !important;
+padding: 12px !important;
+}
+
+/* 6. CART SECTION */
+#cart, .cart, .cart-box,
+#shoppingCart, .shopping-cart {
+background: #10121f !important;
+color: #ffffff !important;
+border: 1px solid #34305c !important;
+border-radius: 18px !important;
+box-shadow: 0 0 15px rgba(125, 60, 255, .2) !important;
+}
+
+/* Cart money - GREEN */
+#cart *,
+.cart *,
+#shoppingCart *,
+.shopping-cart * {
+color: #35d5a0 !important;
+}
+
+/* Cart headings - WHITE */
+#cart h1, #cart h2, #cart h3,
+.cart h1, .cart h2, .cart h3 {
+color: #ffffff !important;
+}
+
+/* Top cart button - WHITE */
+header button,
+header button *,
+header a {
+color: #ffffff !important;
+}
+
+/* 7. CHECKOUT SECTION */
+#checkout, .checkout-box,
+form.order-form {
+background: #10121f !important;
+color: #ffffff !important;
+border: 1px solid #34305c !important;
+border-radius: 18px !important;
+box-shadow: 0 0 15px rgba(125, 60, 255, .2) !important;
+}
+
+#checkout label,
+.checkout-box label {
+color: #ffffff !important;
+}
+
+#checkout input,
+#checkout select,
+#checkout textarea {
+background: #202334 !important;
+color: #ffffff !important;
+border: 1px solid #34394e !important;
+}
+
+#checkout button {
+color: #ffffff !important;
+}
+
+/* 8. ACCOUNT SECTION */
+#authBox, .auth-box {
+background: linear-gradient(145deg, #171a2b, #090b14) !important;
+color: #ffffff !important;
+border: 1px solid #30294f !important;
+border-radius: 20px !important;
+padding: 18px !important;
+box-shadow: 0 0 18px rgba(125, 60, 255, .18) !important;
+}
+
+/* Account headings */
+#authBox h1,
+#authBox h2,
+#authBox h3,
+.auth-box h1,
+.auth-box h2,
+.auth-box h3 {
+color: #ffffff !important;
+}
+
+/* Welcome Back - GREEN */
+#authBox h2,
+.auth-box h2 {
+color: #35d5a0 !important;
+}
+
+/* Account labels */
+#authBox label,
+.auth-box label {
+color: #ffffff !important;
+}
+
+/* Account inputs */
+#authBox input,
+.auth-box input {
+background: #202334 !important;
+color: #ffffff !important;
+border: 1px solid #34394e !important;
+border-radius: 12px !important;
+}
+
+/* Account buttons */
+#authBox button,
+.auth-box button {
+background: linear-gradient(110deg, #168cff, #a12cff) !important;
+color: #ffffff !important;
+border-radius: 25px !important;
+box-shadow: 0 0 12px rgba(125, 60, 255, .35) !important;
     }
   </style>
 </head>
@@ -344,11 +532,24 @@
 ">
 
   <h2 style="color:#35d5a0;">FlexStore NG Admin</h2>
-
+<div id="newOrderNotification" style="
+  display:none;
+  background:#35d5a0;
+  color:#101b35;
+  padding:15px;
+  margin:15px 0;
+  border-radius:8px;
+  font-weight:bold;
+">
+  🔔 New order received!
+</div>
   <p>Welcome, Administrator.</p>
 
   <div style="margin:20px 0;">
     <h3>Total Orders: <span id="adminOrderCount">0</span></h3>
+    <h3 style="margin-top:12px;">
+  🔔 New Orders: <span id="newOrderCount">0</span>
+    </h3>
   </div>
 
   <button onclick="loadAdminOrders()" style="
@@ -394,8 +595,8 @@
   <div class="search">
     <input
       id="search"
-      type="search"
       placeholder="Search phones and accessories..."
+      type="search"
       oninput="renderProducts()"
     >
   </div>
@@ -989,8 +1190,11 @@
     }
 
     // CUSTOMER REGISTRATION
+
 // CHECK FLEXSTORE ADMIN ACCESS
+
 async function checkAdminAccess() {
+
   const adminPanel = document.getElementById("adminDashboard");
 
   adminPanel.style.display = "none";
@@ -1016,7 +1220,33 @@ async function checkAdminAccess() {
     adminPanel.style.display = "block";
     loadAdminOrders();
   }
-    }// LOAD ADMIN ORDERS
+}
+
+// FLEXSTORE NEW ORDER TRACKING
+
+function updateNewOrderNotification(orders) {
+
+  const notification =
+    document.getElementById("newOrderNotification");
+
+  const counter =
+    document.getElementById("newOrderCount");
+
+  const newOrders = orders.filter(
+    order => order.status === "Pending"
+  );
+
+  counter.textContent = newOrders.length;
+
+  notification.style.display =
+    newOrders.length > 0 ? "block" : "none";
+
+  notification.textContent =
+    "🔔 " + newOrders.length +
+    " pending order(s) need attention!";
+}
+
+    // LOAD ADMIN ORDERS
 async function loadAdminOrders() {
   const ordersBox = document.getElementById("adminOrders");
   const countBox = document.getElementById("adminOrderCount");
@@ -1053,7 +1283,7 @@ async function loadAdminOrders() {
   }
 
   countBox.textContent = orders.length;
-
+updateNewOrderNotification(orders);
   if (orders.length === 0) {
     ordersBox.textContent = "No orders yet.";
     return;
